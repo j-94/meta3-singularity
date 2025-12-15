@@ -1,0 +1,5082 @@
+{
+  "graph": {
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+      {
+        "meta": {
+          "names": [
+            "UTIR_FILE",
+            "DESKTOP_SCAN_FILE",
+            "data",
+            "utir_events",
+            "tasks",
+            "e",
+            "t",
+            "desktop_repos",
+            "hits",
+            "task",
+            "f",
+            "line",
+            "keywords",
+            "repo",
+            "path",
+            "log",
+            "matches",
+            "path",
+            "matches",
+            "w",
+            "task",
+            "keywords",
+            "k"
+          ],
+          "calls": [
+            "load_jsonl",
+            "set",
+            "print",
+            "load_jsonl",
+            "print",
+            "print",
+            "correlate",
+            "open",
+            "print",
+            "print",
+            "print",
+            "print",
+            "len",
+            "len",
+            "len",
+            "print",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "os"
+          ]
+        },
+        "path": "correlate_tasks.py",
+        "lang": "py",
+        "id": "python://correlate_tasks.py"
+      },
+      {
+        "id": "json"
+      },
+      {
+        "id": "os"
+      },
+      {
+        "meta": {
+          "names": [
+            "API_URL",
+            "API_KEY",
+            "TRAIN_FILE",
+            "MAX_ITERATIONS",
+            "SAMPLE_SIZE",
+            "data",
+            "allowed_builtins",
+            "correct",
+            "fps",
+            "fns",
+            "d",
+            "accuracy",
+            "system_prompt",
+            "full_prompt",
+            "_",
+            "train_data",
+            "sample",
+            "prompt_data",
+            "current_rule",
+            "history",
+            "i",
+            "f",
+            "line",
+            "compiled",
+            "features",
+            "label",
+            "scope",
+            "resp",
+            "reply",
+            "cleaned",
+            "full_prompt",
+            "acc",
+            "_",
+            "_",
+            "err",
+            "rec",
+            "pred",
+            "correct",
+            "lines",
+            "code_lines",
+            "in_block",
+            "line",
+            "cleaned",
+            "d",
+            "prompt",
+            "prompt",
+            "candidate",
+            "current_rule",
+            "f",
+            "accuracy",
+            "fps",
+            "fns",
+            "err",
+            "feedback",
+            "fp_sample",
+            "fn_sample",
+            "feedback",
+            "in_block",
+            "x",
+            "d",
+            "d"
+          ],
+          "calls": [
+            "range",
+            "print",
+            "load_data",
+            "print",
+            "print",
+            "range",
+            "print",
+            "print",
+            "evaluate_rule",
+            "main",
+            "open",
+            "compile",
+            "len",
+            "print",
+            "any",
+            "print",
+            "print",
+            "print",
+            "print",
+            "print",
+            "print",
+            "bool",
+            "Exception",
+            "evaluate_rule",
+            "call_engine",
+            "print",
+            "open",
+            "eval",
+            "len",
+            "print",
+            "print",
+            "print",
+            "print",
+            "min",
+            "min",
+            "len",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "random",
+            "sys",
+            "traceback"
+          ]
+        },
+        "path": "meta_mine.py",
+        "lang": "py",
+        "id": "python://meta_mine.py"
+      },
+      {
+        "id": "requests"
+      },
+      {
+        "id": "random"
+      },
+      {
+        "id": "sys"
+      },
+      {
+        "id": "traceback"
+      },
+      {
+        "meta": {
+          "names": [
+            "UTIR_FILE",
+            "events",
+            "receipts",
+            "parsed_payloads",
+            "raw_texts",
+            "r",
+            "all_keys",
+            "p",
+            "text_counter",
+            "f",
+            "line",
+            "text",
+            "k",
+            "v",
+            "values",
+            "p",
+            "t",
+            "c",
+            "e",
+            "payload",
+            "val"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "Counter",
+            "print",
+            "Counter",
+            "analyze_payloads",
+            "open",
+            "print",
+            "set",
+            "print",
+            "print",
+            "isinstance",
+            "len",
+            "len",
+            "str",
+            "len",
+            "list"
+          ],
+          "imports": [
+            "json",
+            "os",
+            "Counter"
+          ]
+        },
+        "path": "analyze_payloads.py",
+        "lang": "py",
+        "id": "python://analyze_payloads.py"
+      },
+      {
+        "id": "Counter"
+      },
+      {
+        "meta": {
+          "names": [
+            "INPUT_FILE",
+            "OUTPUT_FILE",
+            "IDENTITY_FILES",
+            "repos",
+            "enriched_repos",
+            "r",
+            "cmd",
+            "output",
+            "files",
+            "path",
+            "f",
+            "line",
+            "path",
+            "files",
+            "f",
+            "f",
+            "r",
+            "content"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "deep_scan",
+            "print",
+            "open",
+            "print",
+            "get_file_tree",
+            "len",
+            "open",
+            "Path",
+            "len",
+            "get_file_content"
+          ],
+          "imports": [
+            "json",
+            "os",
+            "subprocess",
+            "Path"
+          ]
+        },
+        "path": "deep_scan.py",
+        "lang": "py",
+        "id": "python://deep_scan.py"
+      },
+      {
+        "id": "subprocess"
+      },
+      {
+        "id": "Path"
+      },
+      {
+        "meta": {},
+        "path": "refined_rule.py",
+        "lang": "py",
+        "id": "python://refined_rule.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "INPUT_FILE",
+            "MEMORY_API_URL",
+            "repos",
+            "items",
+            "r",
+            "batch_size",
+            "total_upserted",
+            "i",
+            "f",
+            "line",
+            "path",
+            "content",
+            "text",
+            "batch",
+            "text",
+            "text",
+            "text",
+            "resp",
+            "n",
+            "total_upserted"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "range",
+            "print",
+            "ingest",
+            "print",
+            "open",
+            "len",
+            "len",
+            "len",
+            "print",
+            "print",
+            "print"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "time",
+            "os"
+          ]
+        },
+        "path": "ingest_desktop.py",
+        "lang": "py",
+        "id": "python://ingest_desktop.py"
+      },
+      {
+        "id": "time"
+      },
+      {
+        "meta": {
+          "names": [
+            "API_URL",
+            "API_KEY",
+            "MEMORY_URL",
+            "system_prompt",
+            "full_prompt",
+            "question",
+            "start",
+            "answer_control",
+            "start",
+            "context",
+            "answer_exp",
+            "system_prompt",
+            "resp",
+            "resp",
+            "data",
+            "matches",
+            "m"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "call_engine",
+            "print",
+            "print",
+            "print",
+            "print",
+            "get_memory",
+            "print",
+            "call_engine",
+            "print",
+            "print",
+            "print",
+            "run_test",
+            "print",
+            "print"
+          ],
+          "imports": [
+            "requests",
+            "json",
+            "time"
+          ]
+        },
+        "path": "test_memory_utility.py",
+        "lang": "py",
+        "id": "python://test_memory_utility.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "API_URL",
+            "API_KEY",
+            "DATA_FILE",
+            "full_prompt",
+            "resp",
+            "path",
+            "content",
+            "prompt",
+            "attempt",
+            "input_file",
+            "repos",
+            "repos",
+            "profile_map",
+            "repo",
+            "output_file",
+            "f",
+            "line",
+            "profile",
+            "f",
+            "path",
+            "profile",
+            "response",
+            "json_str",
+            "json_str",
+            "json_str"
+          ],
+          "calls": [
+            "print",
+            "range",
+            "print",
+            "print",
+            "print",
+            "print",
+            "print",
+            "main",
+            "Exception",
+            "print",
+            "open",
+            "analyze_repo",
+            "open",
+            "print",
+            "print",
+            "print",
+            "print",
+            "call_engine",
+            "print",
+            "print",
+            "print",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "sys",
+            "os"
+          ]
+        },
+        "path": "align_profile.py",
+        "lang": "py",
+        "id": "python://align_profile.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "INPUT_FILE",
+            "API_URL",
+            "API_KEY",
+            "repos",
+            "sample_repos",
+            "r",
+            "resp",
+            "f",
+            "line",
+            "path",
+            "content",
+            "context",
+            "config_files",
+            "prompt",
+            "tags_json",
+            "context",
+            "context"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "generate_tags",
+            "print",
+            "open",
+            "print",
+            "call_engine",
+            "print",
+            "print",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "os"
+          ]
+        },
+        "path": "generate_tags.py",
+        "lang": "py",
+        "id": "python://generate_tags.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "INPUT_FILE",
+            "MEMORY_API_URL",
+            "tags",
+            "config_files",
+            "repos",
+            "items",
+            "r",
+            "batch_size",
+            "total_upserted",
+            "i",
+            "pkg",
+            "f",
+            "line",
+            "path",
+            "content",
+            "tech_tags",
+            "all_tags",
+            "text",
+            "text",
+            "batch",
+            "text",
+            "text",
+            "text",
+            "name",
+            "text",
+            "resp",
+            "text",
+            "n",
+            "total_upserted"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "range",
+            "print",
+            "ingest",
+            "print",
+            "open",
+            "get_tech_tags",
+            "len",
+            "len",
+            "len",
+            "print",
+            "print",
+            "print"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "time",
+            "os"
+          ]
+        },
+        "path": "ingest_deep_scan.py",
+        "lang": "py",
+        "id": "python://ingest_deep_scan.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "REPO_LIST_FILE",
+            "API_URL",
+            "API_KEY",
+            "full_prompt",
+            "paths",
+            "prompt",
+            "pattern",
+            "results",
+            "path",
+            "context",
+            "prompt",
+            "question",
+            "paths",
+            "pattern",
+            "matches",
+            "answer",
+            "resp",
+            "pattern",
+            "pattern",
+            "f",
+            "line",
+            "pattern",
+            "cmd",
+            "output",
+            "lines",
+            "line",
+            "data",
+            "cmd",
+            "output",
+            "lines",
+            "line"
+          ],
+          "calls": [
+            "call_engine",
+            "print",
+            "call_engine",
+            "get_repo_paths",
+            "print",
+            "generate_grep_pattern",
+            "execute_grep",
+            "print",
+            "print",
+            "synthesize_answer",
+            "print",
+            "print",
+            "main",
+            "len",
+            "print",
+            "print",
+            "print",
+            "print",
+            "open",
+            "len",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "subprocess",
+            "requests",
+            "os",
+            "sys"
+          ]
+        },
+        "path": "federated_grep.py",
+        "lang": "py",
+        "id": "python://federated_grep.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "ROOT_DIR",
+            "OUTPUT_FILE",
+            "MAX_REPOS",
+            "MAX_WORKERS",
+            "repos",
+            "result",
+            "prompt",
+            "repos",
+            "repos",
+            "results",
+            "utir_data",
+            "r",
+            "cmd",
+            "output",
+            "line",
+            "log_cmd",
+            "log_output",
+            "commit_hash",
+            "line",
+            "readme_path",
+            "executor",
+            "future_to_repo",
+            "future",
+            "f",
+            "entry",
+            "repo_path",
+            "parts",
+            "diff_cmd",
+            "diff_output",
+            "data",
+            "commit_hash",
+            "f",
+            "content",
+            "repo"
+          ],
+          "calls": [
+            "print",
+            "list",
+            "find_git_repos",
+            "print",
+            "print",
+            "print",
+            "print",
+            "main",
+            "set",
+            "open",
+            "str",
+            "print",
+            "Path",
+            "str",
+            "open",
+            "len",
+            "print",
+            "print",
+            "len",
+            "Path",
+            "len"
+          ],
+          "imports": [
+            "os",
+            "subprocess",
+            "json",
+            "concurrent.futures",
+            "Path"
+          ]
+        },
+        "path": "scan_desktop.py",
+        "lang": "py",
+        "id": "python://scan_desktop.py"
+      },
+      {
+        "id": "concurrent.futures"
+      },
+      {
+        "meta": {
+          "names": [
+            "DEFAULT_BASE_URL",
+            "ROOT",
+            "FALLBACK_SCAN_ROOTS",
+            "query",
+            "limit",
+            "base_url",
+            "api_key",
+            "timeout",
+            "out_path",
+            "fallback",
+            "params",
+            "url",
+            "req",
+            "roots",
+            "matches",
+            "query_lower",
+            "root",
+            "lower",
+            "idx",
+            "start",
+            "end",
+            "snippet",
+            "parser",
+            "args_ns",
+            "args",
+            "payload",
+            "items",
+            "items",
+            "path",
+            "snippet",
+            "snippet",
+            "fh",
+            "row",
+            "results",
+            "source",
+            "json_rows",
+            "response",
+            "body",
+            "root",
+            "results",
+            "source",
+            "data",
+            "text",
+            "snippet",
+            "row"
+          ],
+          "calls": [
+            "max",
+            "min",
+            "SearchArgs",
+            "print",
+            "main",
+            "isinstance",
+            "isinstance",
+            "RuntimeError",
+            "len",
+            "len",
+            "call_remote",
+            "len",
+            "write_jsonl",
+            "print",
+            "Path",
+            "RuntimeError",
+            "ConnectionError",
+            "max",
+            "print",
+            "local_scan",
+            "FileNotFoundError",
+            "extract_snippet",
+            "len",
+            "RuntimeError",
+            "len",
+            "len",
+            "len",
+            "str",
+            "Path"
+          ],
+          "imports": [
+            "annotations",
+            "argparse",
+            "json",
+            "os",
+            "sys",
+            "urllib.error",
+            "urllib.parse",
+            "urllib.request",
+            "dataclass",
+            "Path",
+            "Dict",
+            "Iterable",
+            "List",
+            "Optional"
+          ]
+        },
+        "path": "search_runner.py",
+        "lang": "py",
+        "id": "python://search_runner.py"
+      },
+      {
+        "id": "annotations"
+      },
+      {
+        "id": "argparse"
+      },
+      {
+        "id": "urllib.error"
+      },
+      {
+        "id": "urllib.parse"
+      },
+      {
+        "id": "urllib.request"
+      },
+      {
+        "id": "dataclass"
+      },
+      {
+        "id": "Dict"
+      },
+      {
+        "id": "Iterable"
+      },
+      {
+        "id": "List"
+      },
+      {
+        "id": "Optional"
+      },
+      {
+        "meta": {
+          "names": [
+            "ROOT",
+            "PROMPTS_DIR",
+            "prompt_id",
+            "title",
+            "sys_prompt",
+            "author",
+            "spec_ref",
+            "tags",
+            "notes",
+            "tests",
+            "dry_run",
+            "force",
+            "env_spec",
+            "candidates",
+            "candidate",
+            "forbidden_tokens",
+            "token",
+            "lines",
+            "line",
+            "output_path",
+            "yaml_body",
+            "out",
+            "item",
+            "sys_prompt",
+            "spec_ref",
+            "request",
+            "output",
+            "parser",
+            "sub",
+            "bake",
+            "parser",
+            "args",
+            "path",
+            "path",
+            "file_path",
+            "tag",
+            "entry",
+            "cleaned",
+            "tag"
+          ],
+          "calls": [
+            "ValueError",
+            "ensure_prompt_dir",
+            "build_yaml",
+            "load_prompt_text",
+            "check_forbidden",
+            "resolve_spec",
+            "PromptRequest",
+            "write_prompt_file",
+            "build_parser",
+            "main",
+            "Path",
+            "Path",
+            "ValueError",
+            "Path",
+            "FileExistsError",
+            "print",
+            "FileNotFoundError",
+            "print",
+            "print",
+            "print",
+            "print",
+            "print",
+            "Path",
+            "str",
+            "str",
+            "str",
+            "ValueError",
+            "parse_tests"
+          ],
+          "imports": [
+            "annotations",
+            "argparse",
+            "os",
+            "dataclass",
+            "datetime",
+            "timezone",
+            "Path",
+            "Iterable",
+            "List",
+            "Optional"
+          ]
+        },
+        "path": "prompt_baker.py",
+        "lang": "py",
+        "id": "python://prompt_baker.py"
+      },
+      {
+        "id": "datetime"
+      },
+      {
+        "id": "timezone"
+      },
+      {
+        "meta": {
+          "names": [
+            "data",
+            "train",
+            "sample",
+            "prompt_data",
+            "d",
+            "prompt",
+            "resp",
+            "reply",
+            "expression",
+            "f",
+            "line",
+            "expression",
+            "expression",
+            "expression",
+            "f",
+            "d"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "print",
+            "mine_rule",
+            "open",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "json",
+            "requests",
+            "random"
+          ]
+        },
+        "path": "mine_rule.py",
+        "lang": "py",
+        "id": "python://mine_rule.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "Split",
+            "idx",
+            "split",
+            "features",
+            "crowd_label",
+            "oracle_label",
+            "color",
+            "size",
+            "weight",
+            "raw",
+            "rng",
+            "rows",
+            "palette",
+            "sizes",
+            "idx",
+            "rows",
+            "truth_list",
+            "pred_list",
+            "correct",
+            "truth_list",
+            "pred_list",
+            "tp",
+            "tn",
+            "fp",
+            "fn",
+            "tp",
+            "fp",
+            "fn",
+            "denom",
+            "test",
+            "truth",
+            "crowd_preds",
+            "refined_preds",
+            "crowd_acc",
+            "refined_acc",
+            "delta",
+            "crowd_conf",
+            "refined_conf",
+            "crowd_f1",
+            "refined_f1",
+            "subpop",
+            "sub_truth",
+            "refined_sub",
+            "sub_acc",
+            "spec",
+            "module",
+            "func",
+            "compiled",
+            "allowed_builtins",
+            "test",
+            "refined_preds",
+            "report",
+            "train",
+            "train_crowd_errors",
+            "dataset",
+            "path",
+            "summary",
+            "dataset",
+            "report",
+            "parser",
+            "sub",
+            "gen",
+            "score",
+            "parser",
+            "args",
+            "color",
+            "size",
+            "weight",
+            "features",
+            "oracle_label",
+            "crowd_label",
+            "split",
+            "fh",
+            "ex",
+            "fh",
+            "local_scope",
+            "func",
+            "split",
+            "split",
+            "idx",
+            "line",
+            "record",
+            "ex",
+            "ex",
+            "ex",
+            "ex",
+            "ex",
+            "ex",
+            "ex",
+            "ex",
+            "func",
+            "ex",
+            "pred",
+            "ex",
+            "split",
+            "func",
+            "t",
+            "p",
+            "t",
+            "p",
+            "t",
+            "p",
+            "t",
+            "p",
+            "t",
+            "p",
+            "ex",
+            "ex",
+            "ex"
+          ],
+          "calls": [
+            "range",
+            "list",
+            "list",
+            "sum",
+            "list",
+            "list",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "list",
+            "accuracy",
+            "accuracy",
+            "confusion",
+            "confusion",
+            "f1",
+            "f1",
+            "getattr",
+            "compile",
+            "_oracle",
+            "improvement_report",
+            "sum",
+            "len",
+            "generate_dataset",
+            "Path",
+            "write_jsonl",
+            "print",
+            "load_jsonl",
+            "evaluate_refiner",
+            "print",
+            "build_parser",
+            "main",
+            "round",
+            "_oracle",
+            "_crowd",
+            "FileNotFoundError",
+            "enumerate",
+            "len",
+            "accuracy",
+            "len",
+            "round",
+            "round",
+            "round",
+            "round",
+            "round",
+            "round",
+            "len",
+            "ImportError",
+            "AttributeError",
+            "bool",
+            "bool",
+            "round",
+            "str",
+            "len",
+            "round",
+            "round",
+            "Path",
+            "load_callable",
+            "Example",
+            "zip",
+            "round",
+            "eval",
+            "func",
+            "sum",
+            "Path",
+            "build_expression_callable",
+            "Example",
+            "zip",
+            "zip",
+            "zip",
+            "zip",
+            "zip",
+            "len",
+            "ValueError",
+            "bool",
+            "bool"
+          ],
+          "imports": [
+            "annotations",
+            "argparse",
+            "importlib.util",
+            "json",
+            "math",
+            "random",
+            "statistics",
+            "sys",
+            "dataclass",
+            "Path",
+            "Any",
+            "Callable",
+            "Dict",
+            "Iterable",
+            "List",
+            "Optional"
+          ]
+        },
+        "path": "heuristic_refinement.py",
+        "lang": "py",
+        "id": "python://heuristic_refinement.py"
+      },
+      {
+        "id": "importlib.util"
+      },
+      {
+        "id": "math"
+      },
+      {
+        "id": "statistics"
+      },
+      {
+        "id": "Any"
+      },
+      {
+        "id": "Callable"
+      },
+      {
+        "meta": {
+          "names": [
+            "UTIR_FILE",
+            "DESKTOP_SCAN_FILE",
+            "data",
+            "events",
+            "sources",
+            "types",
+            "roles",
+            "paths",
+            "e",
+            "p",
+            "desktop_repos",
+            "repo_paths",
+            "matches",
+            "p",
+            "f",
+            "line",
+            "k",
+            "v",
+            "k",
+            "v",
+            "k",
+            "v",
+            "meta",
+            "rp",
+            "e",
+            "e",
+            "e",
+            "r",
+            "matches"
+          ],
+          "calls": [
+            "print",
+            "load_jsonl",
+            "print",
+            "Counter",
+            "Counter",
+            "Counter",
+            "print",
+            "print",
+            "print",
+            "set",
+            "print",
+            "print",
+            "load_jsonl",
+            "set",
+            "print",
+            "analyze_utir",
+            "print",
+            "open",
+            "print",
+            "print",
+            "print",
+            "sorted",
+            "print",
+            "list",
+            "len",
+            "len",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "os",
+            "Counter",
+            "datetime"
+          ]
+        },
+        "path": "analyze_utir.py",
+        "lang": "py",
+        "id": "python://analyze_utir.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "RECEIPTS_PATH",
+            "RECEIPTS_PATH",
+            "POLICY",
+            "STATE",
+            "PROMPTS",
+            "t",
+            "r",
+            "v",
+            "a",
+            "b",
+            "trig",
+            "props",
+            "run_id",
+            "t0",
+            "k",
+            "cands",
+            "scored",
+            "budget",
+            "try_set",
+            "best",
+            "best_score",
+            "probes",
+            "dt",
+            "cost",
+            "rec",
+            "adapt",
+            "f",
+            "r",
+            "s",
+            "o",
+            "s2",
+            "ok",
+            "note",
+            "ok",
+            "out",
+            "rec",
+            "adapt",
+            "i",
+            "o",
+            "conf",
+            "risks",
+            "k",
+            "best_score",
+            "best",
+            "k",
+            "p"
+          ],
+          "calls": [
+            "set",
+            "pseudo_llm",
+            "len",
+            "pseudo_llm",
+            "plateau",
+            "pseudo_llm",
+            "now",
+            "plan_variants",
+            "int",
+            "verify",
+            "round",
+            "jl",
+            "adapt_if_needed",
+            "execute",
+            "print",
+            "open",
+            "max",
+            "max",
+            "pseudo_llm",
+            "len",
+            "str",
+            "metacog_eval",
+            "now",
+            "round",
+            "jl",
+            "len",
+            "print",
+            "round",
+            "min",
+            "min",
+            "range",
+            "cheap_probe",
+            "max",
+            "sum",
+            "hash",
+            "round",
+            "len",
+            "now"
+          ],
+          "imports": [
+            "os",
+            "sys",
+            "uuid",
+            "time",
+            "random",
+            "json",
+            "math",
+            "statistics",
+            "datetime"
+          ]
+        },
+        "path": "scripts/nstar.py",
+        "lang": "py",
+        "id": "python://scripts/nstar.py"
+      },
+      {
+        "id": "uuid"
+      },
+      {
+        "meta": {
+          "names": [
+            "G",
+            "repo",
+            "commits",
+            "repo_graph",
+            "git_meta",
+            "snapshot",
+            "tree",
+            "names",
+            "calls",
+            "imports",
+            "root",
+            "_",
+            "files",
+            "f",
+            "fp",
+            "node",
+            "node",
+            "node",
+            "alias",
+            "full",
+            "rel",
+            "node_id",
+            "imp",
+            "fh",
+            "semantics",
+            "c"
+          ],
+          "calls": [
+            "load_git",
+            "list",
+            "repo_semantics",
+            "git_events",
+            "print",
+            "str",
+            "list",
+            "open",
+            "set",
+            "isinstance",
+            "isinstance",
+            "isinstance",
+            "isinstance",
+            "isinstance",
+            "open",
+            "syntax_extraction"
+          ],
+          "imports": [
+            "os",
+            "re",
+            "ast",
+            "json",
+            "hashlib",
+            "git",
+            "pathlib",
+            "networkx",
+            "List",
+            "Dict"
+          ]
+        },
+        "path": "scripts/semantic_scan.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_scan.py"
+      },
+      {
+        "id": "re"
+      },
+      {
+        "id": "ast"
+      },
+      {
+        "id": "hashlib"
+      },
+      {
+        "id": "git"
+      },
+      {
+        "id": "pathlib"
+      },
+      {
+        "id": "networkx"
+      },
+      {
+        "meta": {
+          "names": [
+            "root",
+            "files",
+            "meta",
+            "sha",
+            "lang",
+            "p",
+            "f"
+          ],
+          "calls": [
+            "sorted",
+            "print",
+            "str",
+            "sig",
+            "open"
+          ],
+          "imports": [
+            "pathlib",
+            "json",
+            "re",
+            "hashlib"
+          ]
+        },
+        "path": "scripts/semantic_mapper.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_mapper.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "scripts/status_check.py",
+        "lang": "py",
+        "id": "python://scripts/status_check.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "scripts/meta5_via_nstar.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_via_nstar.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "COLORS",
+            "base",
+            "name",
+            "files",
+            "k",
+            "v",
+            "current_logs",
+            "log",
+            "got_data",
+            "log",
+            "f",
+            "pos",
+            "line",
+            "f",
+            "node",
+            "color",
+            "ts",
+            "got_data"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "tail_files",
+            "print",
+            "open",
+            "print",
+            "get_node_name",
+            "get_color",
+            "print",
+            "get_node_name"
+          ],
+          "imports": [
+            "os",
+            "time",
+            "sys",
+            "glob",
+            "datetime"
+          ]
+        },
+        "path": "scripts/graph_platform_viewer.py",
+        "lang": "py",
+        "id": "python://scripts/graph_platform_viewer.py"
+      },
+      {
+        "id": "glob"
+      },
+      {
+        "meta": {
+          "names": [
+            "shell_paths",
+            "patterns",
+            "semantics",
+            "path",
+            "f",
+            "p",
+            "k",
+            "f",
+            "hist",
+            "key",
+            "regex",
+            "k",
+            "v"
+          ],
+          "calls": [
+            "open",
+            "Path",
+            "open",
+            "list",
+            "set"
+          ],
+          "imports": [
+            "os",
+            "re",
+            "json",
+            "Path"
+          ]
+        },
+        "path": "scripts/shell_analyzer.py",
+        "lang": "py",
+        "id": "python://scripts/shell_analyzer.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "ROOT",
+            "SEMANTICS",
+            "file",
+            "meta",
+            "title",
+            "keys",
+            "tags",
+            "content"
+          ],
+          "calls": [
+            "str",
+            "dict",
+            "dict",
+            "str",
+            "len",
+            "str",
+            "list",
+            "semantics_from_filename",
+            "set",
+            "str",
+            "__import__"
+          ],
+          "imports": [
+            "ast",
+            "pathlib",
+            "json",
+            "re",
+            "sys"
+          ]
+        },
+        "path": "scripts/semantic_architect.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_architect.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "cities",
+            "perm",
+            "result",
+            "best_path",
+            "best_d",
+            "path",
+            "d",
+            "d",
+            "f",
+            "_",
+            "best_path",
+            "best_d",
+            "i"
+          ],
+          "calls": [
+            "print",
+            "float",
+            "range",
+            "sum",
+            "dist",
+            "list",
+            "open",
+            "range",
+            "len",
+            "Path",
+            "dist",
+            "range",
+            "len"
+          ],
+          "imports": [
+            "itertools",
+            "json",
+            "math",
+            "random",
+            "Path"
+          ]
+        },
+        "path": "scripts/solve_tsp.py",
+        "lang": "py",
+        "id": "python://scripts/solve_tsp.py"
+      },
+      {
+        "id": "itertools"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "assert_aupet",
+            "fn",
+            "print",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "scripts/meta5_runtime_assertions.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_runtime_assertions.py"
+      },
+      {
+        "meta": {},
+        "path": "scripts/meta2-docs-scan_clone.py",
+        "lang": "py",
+        "id": "python://scripts/meta2-docs-scan_clone.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "root",
+            "nodes",
+            "edges",
+            "p",
+            "graph",
+            "txt",
+            "sc",
+            "im",
+            "src",
+            "_",
+            "name",
+            "m"
+          ],
+          "calls": [
+            "set",
+            "list"
+          ],
+          "imports": [
+            "re",
+            "os",
+            "json",
+            "pathlib"
+          ]
+        },
+        "path": "scripts/semextract.py",
+        "lang": "py",
+        "id": "python://scripts/semextract.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "f",
+            "rules",
+            "f"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "open",
+            "open"
+          ],
+          "imports": [
+            "yaml",
+            "os"
+          ]
+        },
+        "path": "scripts/meta5_layer_stackfile.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_layer_stackfile.py"
+      },
+      {
+        "id": "yaml"
+      },
+      {
+        "meta": {
+          "names": [
+            "universe",
+            "cmd",
+            "p",
+            "g",
+            "mtx",
+            "dirpath",
+            "_",
+            "files",
+            "fn",
+            "ln",
+            "f",
+            "tree",
+            "n",
+            "fp"
+          ],
+          "calls": [
+            "print",
+            "git_log",
+            "repo_map",
+            "open",
+            "open",
+            "isinstance",
+            "file_ast"
+          ],
+          "imports": [
+            "re",
+            "ast",
+            "json",
+            "subprocess",
+            "os"
+          ]
+        },
+        "path": "scripts/extract_semantics.py",
+        "lang": "py",
+        "id": "python://scripts/extract_semantics.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "RECEIPTS",
+            "CONFIG",
+            "STATE_PATH",
+            "t0",
+            "artifact",
+            "base_p",
+            "base_p",
+            "ok",
+            "latency",
+            "cost",
+            "mdl",
+            "s",
+            "dt",
+            "beta",
+            "gamma",
+            "st",
+            "beta_ucb",
+            "gamma_ucb",
+            "j",
+            "k",
+            "plan",
+            "gcfg",
+            "score",
+            "st",
+            "task",
+            "cfg",
+            "out",
+            "rec",
+            "i",
+            "ucb_vals",
+            "d",
+            "i",
+            "f",
+            "artifact",
+            "s",
+            "dt",
+            "f",
+            "i",
+            "f",
+            "f",
+            "b",
+            "g",
+            "k",
+            "arm",
+            "i",
+            "g"
+          ],
+          "calls": [
+            "load_state",
+            "UCB",
+            "UCB",
+            "execute",
+            "eval_rubric",
+            "save_state",
+            "load_cfg",
+            "run_once",
+            "jl",
+            "print",
+            "main",
+            "range",
+            "max",
+            "range",
+            "open",
+            "min",
+            "len",
+            "round",
+            "round",
+            "round",
+            "len",
+            "len",
+            "now",
+            "round",
+            "round",
+            "len",
+            "print",
+            "now",
+            "open",
+            "range",
+            "range",
+            "open",
+            "open",
+            "str",
+            "range",
+            "round",
+            "int",
+            "float"
+          ],
+          "imports": [
+            "os",
+            "sys",
+            "time",
+            "uuid",
+            "json",
+            "math",
+            "random",
+            "statistics",
+            "datetime"
+          ]
+        },
+        "path": "scripts/meta_loop.py",
+        "lang": "py",
+        "id": "python://scripts/meta_loop.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "HOST",
+            "PORT",
+            "app",
+            "socketio",
+            "sig",
+            "msg"
+          ],
+          "calls": [
+            "Flask",
+            "SocketIO",
+            "send_from_directory",
+            "sig"
+          ],
+          "imports": [
+            "asyncio",
+            "websockets",
+            "random",
+            "datetime",
+            "Flask",
+            "send_from_directory",
+            "SocketIO"
+          ]
+        },
+        "path": "scripts/meta5_symbiotic_ui.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_symbiotic_ui.py"
+      },
+      {
+        "id": "asyncio"
+      },
+      {
+        "id": "websockets"
+      },
+      {
+        "id": "Flask"
+      },
+      {
+        "id": "send_from_directory"
+      },
+      {
+        "id": "SocketIO"
+      },
+      {
+        "meta": {
+          "names": [
+            "web",
+            "chat",
+            "semantic_map",
+            "path",
+            "core_semantics",
+            "seed",
+            "data",
+            "sig",
+            "data",
+            "data",
+            "data",
+            "v",
+            "i"
+          ],
+          "calls": [
+            "print",
+            "walk",
+            "int",
+            "fractal_hash",
+            "open",
+            "str",
+            "isinstance",
+            "isinstance",
+            "open",
+            "isinstance",
+            "walk",
+            "walk"
+          ],
+          "imports": [
+            "json",
+            "os",
+            "glob",
+            "heapq",
+            "collections",
+            "hashlib",
+            "pickle"
+          ]
+        },
+        "path": "scripts/extract_kernal_semantics.py",
+        "lang": "py",
+        "id": "python://scripts/extract_kernal_semantics.py"
+      },
+      {
+        "id": "heapq"
+      },
+      {
+        "id": "collections"
+      },
+      {
+        "id": "pickle"
+      },
+      {
+        "meta": {
+          "names": [
+            "slices",
+            "target",
+            "sigs",
+            "out",
+            "root",
+            "_",
+            "files",
+            "f",
+            "fp",
+            "txt",
+            "lines",
+            "key",
+            "ln"
+          ],
+          "calls": [
+            "semantic_slice",
+            "Path",
+            "print",
+            "len",
+            "Path",
+            "str",
+            "len"
+          ],
+          "imports": [
+            "os",
+            "json",
+            "Path",
+            "hashlib",
+            "sys"
+          ]
+        },
+        "path": "scripts/analyze_langextract_backup.py",
+        "lang": "py",
+        "id": "python://scripts/analyze_langextract_backup.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "repo",
+            "breadth",
+            "texts",
+            "tokens",
+            "matrix",
+            "meta",
+            "t",
+            "data",
+            "f",
+            "src",
+            "seed",
+            "p",
+            "tree",
+            "n",
+            "y",
+            "x",
+            "y",
+            "p",
+            "x",
+            "c",
+            "t"
+          ],
+          "calls": [
+            "print",
+            "str",
+            "str",
+            "breadth",
+            "range",
+            "sum",
+            "isinstance",
+            "range",
+            "isinstance",
+            "ord",
+            "__import__",
+            "isinstance",
+            "any",
+            "isinstance"
+          ],
+          "imports": [
+            "os",
+            "ast",
+            "json",
+            "pathlib"
+          ]
+        },
+        "path": "scripts/semantic_lens.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_lens.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "receipts_path",
+            "tasks",
+            "clusters",
+            "dates",
+            "total_memories",
+            "top_clusters",
+            "report",
+            "report",
+            "out_path",
+            "report_file",
+            "f",
+            "line",
+            "cluster",
+            "count",
+            "report",
+            "f",
+            "data",
+            "task",
+            "task",
+            "ts",
+            "cluster",
+            "cluster",
+            "cluster"
+          ],
+          "calls": [
+            "Path",
+            "Counter",
+            "len",
+            "Path",
+            "print",
+            "print",
+            "analyze_memory",
+            "print",
+            "open",
+            "open",
+            "int"
+          ],
+          "imports": [
+            "json",
+            "sys",
+            "time",
+            "Counter",
+            "Path"
+          ]
+        },
+        "path": "scripts/strategic_report.py",
+        "lang": "py",
+        "id": "python://scripts/strategic_report.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "print"
+          ],
+          "imports": [
+            "semantic_overlay"
+          ]
+        },
+        "path": "scripts/meta_archive_update.py",
+        "lang": "py",
+        "id": "python://scripts/meta_archive_update.py"
+      },
+      {
+        "id": "semantic_overlay"
+      },
+      {
+        "meta": {
+          "names": [
+            "mtime",
+            "mtime"
+          ],
+          "calls": [
+            "watch",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "os",
+            "time"
+          ]
+        },
+        "path": "scripts/meta5_hot_reload.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_hot_reload.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "sg",
+            "matrix",
+            "n",
+            "i",
+            "j",
+            "s",
+            "k"
+          ],
+          "calls": [
+            "print",
+            "open",
+            "str",
+            "len",
+            "list",
+            "open",
+            "range",
+            "range",
+            "any",
+            "len",
+            "len"
+          ],
+          "imports": [
+            "json",
+            "datetime"
+          ]
+        },
+        "path": "scripts/matrix_update.py",
+        "lang": "py",
+        "id": "python://scripts/matrix_update.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "mono_root",
+            "schema",
+            "structs",
+            "dp",
+            "_",
+            "fs",
+            "f",
+            "tree",
+            "node",
+            "sig"
+          ],
+          "calls": [
+            "walk_ast",
+            "print",
+            "open",
+            "isinstance",
+            "open"
+          ],
+          "imports": [
+            "os",
+            "re",
+            "json",
+            "ast"
+          ]
+        },
+        "path": "scripts/semantic_extractor.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_extractor.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "client",
+            "\u0394",
+            "t0",
+            "col"
+          ],
+          "calls": [
+            "ConvexClient",
+            "delta_stream",
+            "int",
+            "abs"
+          ],
+          "imports": [
+            "asyncio",
+            "ConvexClient",
+            "math"
+          ]
+        },
+        "path": "scripts/bench_kernel.py",
+        "lang": "py",
+        "id": "python://scripts/bench_kernel.py"
+      },
+      {
+        "id": "ConvexClient"
+      },
+      {
+        "meta": {
+          "names": [
+            "SEEDS",
+            "RULE_SETS",
+            "RESULTS",
+            "total_nodes",
+            "running_sum",
+            "found_80",
+            "top_run_id",
+            "i",
+            "rules",
+            "seed",
+            "alphabet",
+            "valid_seed",
+            "payload",
+            "i",
+            "r",
+            "running_sum",
+            "pct",
+            "prefix",
+            "valid_seed",
+            "t0",
+            "res",
+            "dt",
+            "found_80",
+            "data",
+            "evidence",
+            "nodes",
+            "edges",
+            "run_id",
+            "r",
+            "c",
+            "r"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "enumerate",
+            "print",
+            "sum",
+            "enumerate",
+            "print",
+            "print",
+            "set",
+            "print",
+            "print",
+            "len",
+            "print",
+            "print",
+            "print",
+            "len",
+            "max"
+          ],
+          "imports": [
+            "requests",
+            "json",
+            "random",
+            "time"
+          ]
+        },
+        "path": "scripts/brainstorm_ruliad.py",
+        "lang": "py",
+        "id": "python://scripts/brainstorm_ruliad.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "SEED_REPO",
+            "MATRIX_PATH",
+            "nonce"
+          ],
+          "calls": [
+            "Path",
+            "eternal_nonce",
+            "print",
+            "inject",
+            "matrix_template",
+            "str"
+          ],
+          "imports": [
+            "hashlib",
+            "json",
+            "os",
+            "sys",
+            "time",
+            "Path"
+          ]
+        },
+        "path": "scripts/inject_matrix.py",
+        "lang": "py",
+        "id": "python://scripts/inject_matrix.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "repo",
+            "G",
+            "G",
+            "id",
+            "f",
+            "n",
+            "code",
+            "tree",
+            "n",
+            "root",
+            "_",
+            "files",
+            "f",
+            "cls",
+            "b",
+            "a"
+          ],
+          "calls": [
+            "delta_extract",
+            "print",
+            "open",
+            "id",
+            "isinstance",
+            "open",
+            "add",
+            "parse",
+            "isinstance",
+            "isinstance",
+            "isinstance",
+            "add",
+            "add",
+            "id",
+            "id"
+          ],
+          "imports": [
+            "ast",
+            "os",
+            "json",
+            "re"
+          ]
+        },
+        "path": "scripts/delta_semantics.py",
+        "lang": "py",
+        "id": "python://scripts/delta_semantics.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "RUNS_DIR",
+            "SCENARIOS",
+            "results",
+            "sc",
+            "html_rows",
+            "r",
+            "html",
+            "out_path",
+            "payload",
+            "s",
+            "row_class",
+            "seed_viz",
+            "html_rows",
+            "f",
+            "t0",
+            "res",
+            "dt",
+            "data",
+            "manifest",
+            "evidence",
+            "nodes",
+            "edges",
+            "run_id",
+            "density",
+            "expansion",
+            "verdict"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "print",
+            "open",
+            "len",
+            "round",
+            "print",
+            "print",
+            "max",
+            "round"
+          ],
+          "imports": [
+            "requests",
+            "json",
+            "random",
+            "time",
+            "os"
+          ]
+        },
+        "path": "scripts/ruliad_viewer.py",
+        "lang": "py",
+        "id": "python://scripts/ruliad_viewer.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "repos_raw",
+            "repos",
+            "fidelity_data",
+            "repo",
+            "md_content",
+            "md_content",
+            "md_content",
+            "item",
+            "graph_data",
+            "lines",
+            "line",
+            "desc_len",
+            "lang_count",
+            "updated",
+            "now",
+            "days_old",
+            "recency_score",
+            "desc_norm",
+            "lang_norm",
+            "readme_raw",
+            "readme_json",
+            "readme_content",
+            "purpose",
+            "fidelity",
+            "md_content",
+            "line",
+            "sentences",
+            "item"
+          ],
+          "calls": [
+            "gh_command",
+            "sorted",
+            "print",
+            "print",
+            "print",
+            "len",
+            "len",
+            "max",
+            "min",
+            "min",
+            "round",
+            "gh_command",
+            "decode_readme",
+            "extract_core_purpose",
+            "calculate_fidelity",
+            "Path",
+            "Path",
+            "len",
+            "len",
+            "len"
+          ],
+          "imports": [
+            "subprocess",
+            "json",
+            "base64",
+            "re",
+            "datetime",
+            "Path"
+          ]
+        },
+        "path": "scripts/fidelity_explorer.py",
+        "lang": "py",
+        "id": "python://scripts/fidelity_explorer.py"
+      },
+      {
+        "id": "base64"
+      },
+      {
+        "meta": {
+          "names": [
+            "fm",
+            "body",
+            "cta",
+            "line",
+            "title",
+            "lane",
+            "one_liner",
+            "line",
+            "tweet",
+            "out_dir",
+            "index_path",
+            "f",
+            "text",
+            "parts",
+            "sec",
+            "idx",
+            "p",
+            "raw",
+            "body",
+            "line",
+            "idx",
+            "nx",
+            "idx",
+            "nx",
+            "slug",
+            "rec",
+            "line",
+            "m",
+            "fm",
+            "body",
+            "cta",
+            "tweet",
+            "jf",
+            "tf",
+            "k",
+            "v",
+            "cta",
+            "one_liner",
+            "x"
+          ],
+          "calls": [
+            "main",
+            "open",
+            "len",
+            "print",
+            "open",
+            "len",
+            "parse_md",
+            "print",
+            "open",
+            "open"
+          ],
+          "imports": [
+            "sys",
+            "os",
+            "json",
+            "re"
+          ]
+        },
+        "path": "scripts/field_publish.py",
+        "lang": "py",
+        "id": "python://scripts/field_publish.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "s",
+            "_",
+            "s",
+            "c"
+          ],
+          "calls": [
+            "range",
+            "rewrite",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "scripts/meta5_eternal_algorithms.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_eternal_algorithms.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "repo_graph",
+            "root",
+            "_",
+            "files",
+            "f",
+            "node",
+            "f",
+            "tree"
+          ],
+          "calls": [
+            "open",
+            "open",
+            "isinstance",
+            "extract_ast"
+          ],
+          "imports": [
+            "os",
+            "ast",
+            "json"
+          ]
+        },
+        "path": "scripts/analyze.py",
+        "lang": "py",
+        "id": "python://scripts/analyze.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "graph",
+            "f",
+            "p",
+            "raw",
+            "nodes",
+            "timeline",
+            "fh",
+            "f",
+            "tree",
+            "l",
+            "n"
+          ],
+          "calls": [
+            "walk_files",
+            "print",
+            "extract_ast",
+            "git_log",
+            "str",
+            "open",
+            "len",
+            "isinstance",
+            "open",
+            "str"
+          ],
+          "imports": [
+            "os",
+            "json",
+            "subprocess",
+            "ast",
+            "pathlib"
+          ]
+        },
+        "path": "scripts/semantic_extraction.py",
+        "lang": "py",
+        "id": "python://scripts/semantic_extraction.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "ROOT",
+            "MATRIX",
+            "py",
+            "ui_links",
+            "ui_file",
+            "code",
+            "visitor",
+            "txt",
+            "ln",
+            "alias",
+            "base",
+            "alias",
+            "tree",
+            "target"
+          ],
+          "calls": [
+            "Path",
+            "print",
+            "GraphBuilder",
+            "list",
+            "set",
+            "str",
+            "str",
+            "Path",
+            "str",
+            "str"
+          ],
+          "imports": [
+            "ast",
+            "json",
+            "os",
+            "pkgutil",
+            "Path"
+          ]
+        },
+        "path": "scripts/syntax_matrix.py",
+        "lang": "py",
+        "id": "python://scripts/syntax_matrix.py"
+      },
+      {
+        "id": "pkgutil"
+      },
+      {
+        "meta": {
+          "names": [
+            "graph",
+            "src",
+            "dsts",
+            "dst"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "json",
+            "sys",
+            "subprocess"
+          ]
+        },
+        "path": "scripts/meta5_graph_viz.py",
+        "lang": "py",
+        "id": "python://scripts/meta5_graph_viz.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "onboarded/scripts/meta5_via_nstar.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_via_nstar.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "COLORS",
+            "base",
+            "name",
+            "files",
+            "k",
+            "v",
+            "current_logs",
+            "log",
+            "got_data",
+            "log",
+            "f",
+            "pos",
+            "line",
+            "f",
+            "node",
+            "color",
+            "ts",
+            "got_data"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "tail_files",
+            "print",
+            "open",
+            "print",
+            "get_node_name",
+            "get_color",
+            "print",
+            "get_node_name"
+          ],
+          "imports": [
+            "os",
+            "time",
+            "sys",
+            "glob",
+            "datetime"
+          ]
+        },
+        "path": "onboarded/scripts/graph_platform_viewer.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/graph_platform_viewer.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "assert_aupet",
+            "fn",
+            "print",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "onboarded/scripts/meta5_runtime_assertions.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_runtime_assertions.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "f",
+            "rules",
+            "f"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "open",
+            "open"
+          ],
+          "imports": [
+            "yaml",
+            "os"
+          ]
+        },
+        "path": "onboarded/scripts/meta5_layer_stackfile.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_layer_stackfile.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "app",
+            "sio"
+          ],
+          "calls": [
+            "SocketIO",
+            "Flask",
+            "emit",
+            "Flask"
+          ],
+          "imports": [
+            "Flask",
+            "SocketIO",
+            "emit"
+          ]
+        },
+        "path": "onboarded/scripts/meta5_symbiotic_ui.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_symbiotic_ui.py"
+      },
+      {
+        "id": "emit"
+      },
+      {
+        "meta": {
+          "names": [
+            "mtime",
+            "mtime"
+          ],
+          "calls": [
+            "watch",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "os",
+            "time"
+          ]
+        },
+        "path": "onboarded/scripts/meta5_hot_reload.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_hot_reload.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "s",
+            "_",
+            "s",
+            "c"
+          ],
+          "calls": [
+            "range",
+            "rewrite",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "onboarded/scripts/meta5_eternal_algorithms.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_eternal_algorithms.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "graph",
+            "src",
+            "dsts",
+            "dst"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "json",
+            "sys",
+            "subprocess"
+          ]
+        },
+        "path": "onboarded/scripts/meta5_graph_viz.py",
+        "lang": "py",
+        "id": "python://onboarded/scripts/meta5_graph_viz.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "base_dir",
+            "subdirs",
+            "rows",
+            "d",
+            "html",
+            "r",
+            "html",
+            "events_path",
+            "html",
+            "f",
+            "d",
+            "f",
+            "data",
+            "thread",
+            "user",
+            "event_count",
+            "last_ts",
+            "last_ts",
+            "opts",
+            "thread",
+            "user",
+            "event_count",
+            "last_ts",
+            "thread",
+            "user",
+            "event_count",
+            "last_ts",
+            "last_ts"
+          ],
+          "calls": [
+            "print",
+            "generate_index",
+            "open",
+            "len",
+            "open",
+            "print",
+            "len",
+            "len",
+            "str",
+            "str"
+          ],
+          "imports": [
+            "os",
+            "json",
+            "datetime"
+          ]
+        },
+        "path": "runs/graphs/generate_graph_index.py",
+        "lang": "py",
+        "id": "python://runs/graphs/generate_graph_index.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "test-meta5-clone/scripts/meta5_via_nstar.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_via_nstar.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "COLORS",
+            "base",
+            "name",
+            "files",
+            "k",
+            "v",
+            "current_logs",
+            "log",
+            "got_data",
+            "log",
+            "f",
+            "pos",
+            "line",
+            "f",
+            "node",
+            "color",
+            "ts",
+            "got_data"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "tail_files",
+            "print",
+            "open",
+            "print",
+            "get_node_name",
+            "get_color",
+            "print",
+            "get_node_name"
+          ],
+          "imports": [
+            "os",
+            "time",
+            "sys",
+            "glob",
+            "datetime"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/graph_platform_viewer.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/graph_platform_viewer.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "cities",
+            "perm",
+            "result",
+            "best_path",
+            "best_d",
+            "path",
+            "d",
+            "d",
+            "f",
+            "_",
+            "best_path",
+            "best_d",
+            "i"
+          ],
+          "calls": [
+            "print",
+            "float",
+            "range",
+            "sum",
+            "dist",
+            "list",
+            "open",
+            "range",
+            "len",
+            "Path",
+            "dist",
+            "range",
+            "len"
+          ],
+          "imports": [
+            "itertools",
+            "json",
+            "math",
+            "random",
+            "Path"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/solve_tsp.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/solve_tsp.py"
+      },
+      {
+        "meta": {
+          "names": [],
+          "calls": [
+            "assert_aupet",
+            "fn",
+            "print",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "test-meta5-clone/scripts/meta5_runtime_assertions.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_runtime_assertions.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "f",
+            "rules",
+            "f"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "open",
+            "open"
+          ],
+          "imports": [
+            "yaml",
+            "os"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/meta5_layer_stackfile.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_layer_stackfile.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "app",
+            "sio"
+          ],
+          "calls": [
+            "SocketIO",
+            "Flask",
+            "emit",
+            "Flask"
+          ],
+          "imports": [
+            "Flask",
+            "SocketIO",
+            "emit"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/meta5_symbiotic_ui.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_symbiotic_ui.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "mtime",
+            "mtime"
+          ],
+          "calls": [
+            "watch",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "os",
+            "time"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/meta5_hot_reload.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_hot_reload.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "s",
+            "_",
+            "s",
+            "c"
+          ],
+          "calls": [
+            "range",
+            "rewrite",
+            "print"
+          ],
+          "imports": []
+        },
+        "path": "test-meta5-clone/scripts/meta5_eternal_algorithms.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_eternal_algorithms.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "graph",
+            "src",
+            "dsts",
+            "dst"
+          ],
+          "calls": [
+            "print",
+            "print",
+            "print",
+            "open"
+          ],
+          "imports": [
+            "json",
+            "sys",
+            "subprocess"
+          ]
+        },
+        "path": "test-meta5-clone/scripts/meta5_graph_viz.py",
+        "lang": "py",
+        "id": "python://test-meta5-clone/scripts/meta5_graph_viz.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "repo",
+            "semantics",
+            "lvl",
+            "pyf",
+            "code",
+            "tree",
+            "G",
+            "node",
+            "n",
+            "base",
+            "n",
+            "u",
+            "v"
+          ],
+          "calls": [
+            "bin",
+            "open",
+            "hash",
+            "isinstance",
+            "getattr",
+            "hasattr"
+          ],
+          "imports": [
+            "ast",
+            "pathlib",
+            "importlib.util",
+            "networkx",
+            "json"
+          ]
+        },
+        "path": "src/meta2_extract.py",
+        "lang": "py",
+        "id": "python://src/meta2_extract.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "SYSTEM_MATRIX",
+            "EDGE_POOL",
+            "id",
+            "url",
+            "typ",
+            "op",
+            "refs",
+            "src",
+            "dst",
+            "method",
+            "weight",
+            "nid",
+            "k"
+          ],
+          "calls": [
+            "dataclass",
+            "dataclass",
+            "Meta3Node",
+            "Meta3Node",
+            "Meta3Node",
+            "Meta3Node",
+            "Meta3Node",
+            "Meta3Edge",
+            "Meta3Edge",
+            "Meta3Edge",
+            "Meta3Edge",
+            "sharpen",
+            "render_matrix"
+          ],
+          "imports": [
+            "annotations",
+            "dataclass",
+            "Kernel",
+            "Tracer",
+            "FrozenSet",
+            "Mapping",
+            "Any",
+            "Tuple"
+          ]
+        },
+        "path": "src/system_matrix_meta3.py",
+        "lang": "py",
+        "id": "python://src/system_matrix_meta3.py"
+      },
+      {
+        "id": "Kernel"
+      },
+      {
+        "id": "Tracer"
+      },
+      {
+        "id": "FrozenSet"
+      },
+      {
+        "id": "Mapping"
+      },
+      {
+        "id": "Tuple"
+      },
+      {
+        "meta": {
+          "names": [
+            "s",
+            "node",
+            "bundle",
+            "base",
+            "_",
+            "files",
+            "f",
+            "fp",
+            "fp",
+            "tree",
+            "klass",
+            "n",
+            "name"
+          ],
+          "calls": [
+            "Semantics",
+            "open",
+            "isinstance",
+            "open",
+            "isinstance",
+            "isinstance",
+            "hasattr"
+          ],
+          "imports": [
+            "os",
+            "ast",
+            "json"
+          ]
+        },
+        "path": "src/matrix_semantics.py",
+        "lang": "py",
+        "id": "python://src/matrix_semantics.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "G",
+            "py",
+            "G",
+            "data",
+            "tree",
+            "node",
+            "dec",
+            "ctx"
+          ],
+          "calls": [
+            "extract_semantics",
+            "print",
+            "Path",
+            "Path",
+            "isinstance",
+            "isinstance",
+            "isinstance",
+            "open",
+            "isinstance",
+            "isinstance"
+          ],
+          "imports": [
+            "ast",
+            "networkx",
+            "json",
+            "Path"
+          ]
+        },
+        "path": "src/deepnote_semantic_map.py",
+        "lang": "py",
+        "id": "python://src/deepnote_semantic_map.py"
+      },
+      {
+        "meta": {},
+        "path": "src/__SEMANTIC_MATRIX__.py",
+        "lang": "py",
+        "id": "python://src/__SEMANTIC_MATRIX__.py"
+      },
+      {
+        "meta": {},
+        "path": "src/meta2_semantics.py",
+        "lang": "py",
+        "id": "python://src/meta2_semantics.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "ArchiveNode",
+            "e",
+            "scan_id",
+            "node_id",
+            "k",
+            "m"
+          ],
+          "calls": [
+            "namedtuple",
+            "MetaArchiveEngine",
+            "print",
+            "ArchiveNode",
+            "str",
+            "str"
+          ],
+          "imports": [
+            "hashlib",
+            "time",
+            "namedtuple",
+            "Dict",
+            "Any"
+          ]
+        },
+        "path": "src/system_matrix.py",
+        "lang": "py",
+        "id": "python://src/system_matrix.py"
+      },
+      {
+        "id": "namedtuple"
+      },
+      {
+        "meta": {
+          "names": [
+            "matrix",
+            "meta2"
+          ],
+          "calls": [
+            "print",
+            "open",
+            "open",
+            "open",
+            "open"
+          ],
+          "imports": [
+            "json",
+            "os"
+          ]
+        },
+        "path": "src/matrix_update.py",
+        "lang": "py",
+        "id": "python://src/matrix_update.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "snap",
+            "p",
+            "f",
+            "tree",
+            "n"
+          ],
+          "calls": [
+            "str"
+          ],
+          "imports": [
+            "ast",
+            "json",
+            "pathlib",
+            "os",
+            "sys"
+          ]
+        },
+        "path": "src/semantic_snap.py",
+        "lang": "py",
+        "id": "python://src/semantic_snap.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "sig",
+            "entropy_gradient",
+            "semantic_map",
+            "sym",
+            "refs"
+          ],
+          "calls": [],
+          "imports": [
+            "annotations",
+            "Dict",
+            "List",
+            "KernelNode",
+            "Vector",
+            "Context"
+          ]
+        },
+        "path": "src/meta3/system_matrix.py",
+        "lang": "py",
+        "id": "python://src/meta3/system_matrix.py"
+      },
+      {
+        "id": "KernelNode"
+      },
+      {
+        "id": "Vector"
+      },
+      {
+        "id": "Context"
+      },
+      {
+        "meta": {},
+        "path": "src/system/matrix_\u0394.py",
+        "lang": "py",
+        "id": "python://src/system/matrix_\u0394.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "name",
+            "lang",
+            "runtime",
+            "type",
+            "kernel",
+            "state_hash"
+          ],
+          "calls": [
+            "dataclass",
+            "dataclass",
+            "set",
+            "set",
+            "eval"
+          ],
+          "imports": [
+            "Dict",
+            "Any",
+            "List",
+            "dataclass",
+            "starlight.grid"
+          ]
+        },
+        "path": "src/system_matrix/deepnote_meta.py",
+        "lang": "py",
+        "id": "python://src/system_matrix/deepnote_meta.py"
+      },
+      {
+        "id": "starlight.grid"
+      },
+      {
+        "meta": {},
+        "path": "src/system_matrix/q-semantic-core.py",
+        "lang": "py",
+        "id": "python://src/system_matrix/q-semantic-core.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "name",
+            "sig",
+            "kind",
+            "lib",
+            "refs",
+            "mcp_doc",
+            "cmd",
+            "url",
+            "proc",
+            "docs",
+            "schema",
+            "libs",
+            "sem",
+            "l",
+            "out",
+            "_",
+            "sem",
+            "fp"
+          ],
+          "calls": [
+            "open",
+            "CodeWizard"
+          ],
+          "imports": [
+            "asyncio",
+            "json",
+            "re",
+            "subprocess",
+            "List",
+            "TypedDict"
+          ]
+        },
+        "path": "src/codewizard/matrix.py",
+        "lang": "py",
+        "id": "python://src/codewizard/matrix.py"
+      },
+      {
+        "id": "TypedDict"
+      },
+      {
+        "meta": {
+          "names": [
+            "call_sites",
+            "type_flows",
+            "agent_intents",
+            "patterns",
+            "py_file",
+            "node",
+            "node",
+            "tree"
+          ],
+          "calls": [
+            "SemanticTrace",
+            "set",
+            "set",
+            "set",
+            "Path",
+            "isinstance",
+            "hasattr",
+            "isinstance",
+            "str",
+            "str",
+            "str",
+            "str"
+          ],
+          "imports": [
+            "Dict",
+            "Set",
+            "Any",
+            "dataclass",
+            "ast"
+          ]
+        },
+        "path": "src/matrix/semantics.py",
+        "lang": "py",
+        "id": "python://src/matrix/semantics.py"
+      },
+      {
+        "id": "Set"
+      },
+      {
+        "meta": {
+          "names": [
+            "SYSTEM_MATRIX",
+            "META_SEMANTICS",
+            "name",
+            "deps",
+            "schema",
+            "prompt_signature"
+          ],
+          "calls": [
+            "Module",
+            "Module",
+            "Module",
+            "Module"
+          ],
+          "imports": [
+            "dataclass",
+            "Dict",
+            "List"
+          ]
+        },
+        "path": "src/matrix/claudecode_snapshot.py",
+        "lang": "py",
+        "id": "python://src/matrix/claudecode_snapshot.py"
+      },
+      {
+        "meta": {
+          "names": [
+            "overlay",
+            "f",
+            "imports",
+            "l",
+            "i"
+          ],
+          "calls": [
+            "SemanticOverlay",
+            "run_payload",
+            "super",
+            "str",
+            "str"
+          ],
+          "imports": [
+            "Kernel",
+            "networkx",
+            "pathlib",
+            "json",
+            "glob"
+          ]
+        },
+        "path": "src/matrix/semantic_overlay.py",
+        "lang": "py",
+        "id": "python://src/matrix/semantic_overlay.py"
+      }
+    ],
+    "links": [
+      {
+        "source": "python://correlate_tasks.py",
+        "target": "json"
+      },
+      {
+        "source": "python://correlate_tasks.py",
+        "target": "os"
+      },
+      {
+        "source": "python://meta_mine.py",
+        "target": "json"
+      },
+      {
+        "source": "python://meta_mine.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://meta_mine.py",
+        "target": "random"
+      },
+      {
+        "source": "python://meta_mine.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://meta_mine.py",
+        "target": "traceback"
+      },
+      {
+        "source": "python://analyze_payloads.py",
+        "target": "json"
+      },
+      {
+        "source": "python://analyze_payloads.py",
+        "target": "os"
+      },
+      {
+        "source": "python://analyze_payloads.py",
+        "target": "Counter"
+      },
+      {
+        "source": "python://deep_scan.py",
+        "target": "json"
+      },
+      {
+        "source": "python://deep_scan.py",
+        "target": "os"
+      },
+      {
+        "source": "python://deep_scan.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://deep_scan.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://ingest_desktop.py",
+        "target": "json"
+      },
+      {
+        "source": "python://ingest_desktop.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://ingest_desktop.py",
+        "target": "time"
+      },
+      {
+        "source": "python://ingest_desktop.py",
+        "target": "os"
+      },
+      {
+        "source": "python://test_memory_utility.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://test_memory_utility.py",
+        "target": "json"
+      },
+      {
+        "source": "python://test_memory_utility.py",
+        "target": "time"
+      },
+      {
+        "source": "python://align_profile.py",
+        "target": "json"
+      },
+      {
+        "source": "python://align_profile.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://align_profile.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://align_profile.py",
+        "target": "os"
+      },
+      {
+        "source": "python://generate_tags.py",
+        "target": "json"
+      },
+      {
+        "source": "python://generate_tags.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://generate_tags.py",
+        "target": "os"
+      },
+      {
+        "source": "python://ingest_deep_scan.py",
+        "target": "json"
+      },
+      {
+        "source": "python://ingest_deep_scan.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://ingest_deep_scan.py",
+        "target": "time"
+      },
+      {
+        "source": "python://ingest_deep_scan.py",
+        "target": "os"
+      },
+      {
+        "source": "python://federated_grep.py",
+        "target": "json"
+      },
+      {
+        "source": "python://federated_grep.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://federated_grep.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://federated_grep.py",
+        "target": "os"
+      },
+      {
+        "source": "python://federated_grep.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scan_desktop.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scan_desktop.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://scan_desktop.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scan_desktop.py",
+        "target": "concurrent.futures"
+      },
+      {
+        "source": "python://scan_desktop.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "annotations"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "argparse"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "json"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "os"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "urllib.error"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "urllib.parse"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "urllib.request"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "Iterable"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "List"
+      },
+      {
+        "source": "python://search_runner.py",
+        "target": "Optional"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "annotations"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "argparse"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "os"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "timezone"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "Iterable"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "List"
+      },
+      {
+        "source": "python://prompt_baker.py",
+        "target": "Optional"
+      },
+      {
+        "source": "python://mine_rule.py",
+        "target": "json"
+      },
+      {
+        "source": "python://mine_rule.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://mine_rule.py",
+        "target": "random"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "annotations"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "argparse"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "importlib.util"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "json"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "math"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "random"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "statistics"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Any"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Callable"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Iterable"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "List"
+      },
+      {
+        "source": "python://heuristic_refinement.py",
+        "target": "Optional"
+      },
+      {
+        "source": "python://analyze_utir.py",
+        "target": "json"
+      },
+      {
+        "source": "python://analyze_utir.py",
+        "target": "os"
+      },
+      {
+        "source": "python://analyze_utir.py",
+        "target": "Counter"
+      },
+      {
+        "source": "python://analyze_utir.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "uuid"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "math"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "statistics"
+      },
+      {
+        "source": "python://scripts/nstar.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "git"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "networkx"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "List"
+      },
+      {
+        "source": "python://scripts/semantic_scan.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://scripts/semantic_mapper.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/semantic_mapper.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_mapper.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/semantic_mapper.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://scripts/graph_platform_viewer.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/graph_platform_viewer.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/graph_platform_viewer.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/graph_platform_viewer.py",
+        "target": "glob"
+      },
+      {
+        "source": "python://scripts/graph_platform_viewer.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/shell_analyzer.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/shell_analyzer.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/shell_analyzer.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/shell_analyzer.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/semantic_architect.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/semantic_architect.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/semantic_architect.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_architect.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/semantic_architect.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/solve_tsp.py",
+        "target": "itertools"
+      },
+      {
+        "source": "python://scripts/solve_tsp.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/solve_tsp.py",
+        "target": "math"
+      },
+      {
+        "source": "python://scripts/solve_tsp.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/solve_tsp.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/semextract.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/semextract.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/semextract.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semextract.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/meta5_layer_stackfile.py",
+        "target": "yaml"
+      },
+      {
+        "source": "python://scripts/meta5_layer_stackfile.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/extract_semantics.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/extract_semantics.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/extract_semantics.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/extract_semantics.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://scripts/extract_semantics.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "uuid"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "math"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "statistics"
+      },
+      {
+        "source": "python://scripts/meta_loop.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "asyncio"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "websockets"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "Flask"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "send_from_directory"
+      },
+      {
+        "source": "python://scripts/meta5_symbiotic_ui.py",
+        "target": "SocketIO"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "glob"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "heapq"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "collections"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://scripts/extract_kernal_semantics.py",
+        "target": "pickle"
+      },
+      {
+        "source": "python://scripts/analyze_langextract_backup.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/analyze_langextract_backup.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/analyze_langextract_backup.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/analyze_langextract_backup.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://scripts/analyze_langextract_backup.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/semantic_lens.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/semantic_lens.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/semantic_lens.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_lens.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/strategic_report.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/strategic_report.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/strategic_report.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/strategic_report.py",
+        "target": "Counter"
+      },
+      {
+        "source": "python://scripts/strategic_report.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/meta_archive_update.py",
+        "target": "semantic_overlay"
+      },
+      {
+        "source": "python://scripts/meta5_hot_reload.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/meta5_hot_reload.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/matrix_update.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/matrix_update.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/semantic_extractor.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/semantic_extractor.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/semantic_extractor.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_extractor.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/bench_kernel.py",
+        "target": "asyncio"
+      },
+      {
+        "source": "python://scripts/bench_kernel.py",
+        "target": "ConvexClient"
+      },
+      {
+        "source": "python://scripts/bench_kernel.py",
+        "target": "math"
+      },
+      {
+        "source": "python://scripts/brainstorm_ruliad.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://scripts/brainstorm_ruliad.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/brainstorm_ruliad.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/brainstorm_ruliad.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/inject_matrix.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/delta_semantics.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/delta_semantics.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/delta_semantics.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/delta_semantics.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/ruliad_viewer.py",
+        "target": "requests"
+      },
+      {
+        "source": "python://scripts/ruliad_viewer.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/ruliad_viewer.py",
+        "target": "random"
+      },
+      {
+        "source": "python://scripts/ruliad_viewer.py",
+        "target": "time"
+      },
+      {
+        "source": "python://scripts/ruliad_viewer.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "base64"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://scripts/fidelity_explorer.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/field_publish.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/field_publish.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/field_publish.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/field_publish.py",
+        "target": "re"
+      },
+      {
+        "source": "python://scripts/analyze.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/analyze.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/analyze.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_extraction.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/semantic_extraction.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/semantic_extraction.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://scripts/semantic_extraction.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/semantic_extraction.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://scripts/syntax_matrix.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://scripts/syntax_matrix.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/syntax_matrix.py",
+        "target": "os"
+      },
+      {
+        "source": "python://scripts/syntax_matrix.py",
+        "target": "pkgutil"
+      },
+      {
+        "source": "python://scripts/syntax_matrix.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://scripts/meta5_graph_viz.py",
+        "target": "json"
+      },
+      {
+        "source": "python://scripts/meta5_graph_viz.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://scripts/meta5_graph_viz.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://onboarded/scripts/graph_platform_viewer.py",
+        "target": "os"
+      },
+      {
+        "source": "python://onboarded/scripts/graph_platform_viewer.py",
+        "target": "time"
+      },
+      {
+        "source": "python://onboarded/scripts/graph_platform_viewer.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://onboarded/scripts/graph_platform_viewer.py",
+        "target": "glob"
+      },
+      {
+        "source": "python://onboarded/scripts/graph_platform_viewer.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_layer_stackfile.py",
+        "target": "yaml"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_layer_stackfile.py",
+        "target": "os"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_symbiotic_ui.py",
+        "target": "Flask"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_symbiotic_ui.py",
+        "target": "SocketIO"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_symbiotic_ui.py",
+        "target": "emit"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_hot_reload.py",
+        "target": "os"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_hot_reload.py",
+        "target": "time"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_graph_viz.py",
+        "target": "json"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_graph_viz.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://onboarded/scripts/meta5_graph_viz.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://runs/graphs/generate_graph_index.py",
+        "target": "os"
+      },
+      {
+        "source": "python://runs/graphs/generate_graph_index.py",
+        "target": "json"
+      },
+      {
+        "source": "python://runs/graphs/generate_graph_index.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/graph_platform_viewer.py",
+        "target": "os"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/graph_platform_viewer.py",
+        "target": "time"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/graph_platform_viewer.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/graph_platform_viewer.py",
+        "target": "glob"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/graph_platform_viewer.py",
+        "target": "datetime"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/solve_tsp.py",
+        "target": "itertools"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/solve_tsp.py",
+        "target": "json"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/solve_tsp.py",
+        "target": "math"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/solve_tsp.py",
+        "target": "random"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/solve_tsp.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_layer_stackfile.py",
+        "target": "yaml"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_layer_stackfile.py",
+        "target": "os"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_symbiotic_ui.py",
+        "target": "Flask"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_symbiotic_ui.py",
+        "target": "SocketIO"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_symbiotic_ui.py",
+        "target": "emit"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_hot_reload.py",
+        "target": "os"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_hot_reload.py",
+        "target": "time"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_graph_viz.py",
+        "target": "json"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_graph_viz.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://test-meta5-clone/scripts/meta5_graph_viz.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://src/meta2_extract.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://src/meta2_extract.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://src/meta2_extract.py",
+        "target": "importlib.util"
+      },
+      {
+        "source": "python://src/meta2_extract.py",
+        "target": "networkx"
+      },
+      {
+        "source": "python://src/meta2_extract.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "annotations"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "Kernel"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "Tracer"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "FrozenSet"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "Mapping"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "Any"
+      },
+      {
+        "source": "python://src/system_matrix_meta3.py",
+        "target": "Tuple"
+      },
+      {
+        "source": "python://src/matrix_semantics.py",
+        "target": "os"
+      },
+      {
+        "source": "python://src/matrix_semantics.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://src/matrix_semantics.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/deepnote_semantic_map.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://src/deepnote_semantic_map.py",
+        "target": "networkx"
+      },
+      {
+        "source": "python://src/deepnote_semantic_map.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/deepnote_semantic_map.py",
+        "target": "Path"
+      },
+      {
+        "source": "python://src/system_matrix.py",
+        "target": "hashlib"
+      },
+      {
+        "source": "python://src/system_matrix.py",
+        "target": "time"
+      },
+      {
+        "source": "python://src/system_matrix.py",
+        "target": "namedtuple"
+      },
+      {
+        "source": "python://src/system_matrix.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://src/system_matrix.py",
+        "target": "Any"
+      },
+      {
+        "source": "python://src/matrix_update.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/matrix_update.py",
+        "target": "os"
+      },
+      {
+        "source": "python://src/semantic_snap.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://src/semantic_snap.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/semantic_snap.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://src/semantic_snap.py",
+        "target": "os"
+      },
+      {
+        "source": "python://src/semantic_snap.py",
+        "target": "sys"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "annotations"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "List"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "KernelNode"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "Vector"
+      },
+      {
+        "source": "python://src/meta3/system_matrix.py",
+        "target": "Context"
+      },
+      {
+        "source": "python://src/system_matrix/deepnote_meta.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://src/system_matrix/deepnote_meta.py",
+        "target": "Any"
+      },
+      {
+        "source": "python://src/system_matrix/deepnote_meta.py",
+        "target": "List"
+      },
+      {
+        "source": "python://src/system_matrix/deepnote_meta.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://src/system_matrix/deepnote_meta.py",
+        "target": "starlight.grid"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "asyncio"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "re"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "subprocess"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "List"
+      },
+      {
+        "source": "python://src/codewizard/matrix.py",
+        "target": "TypedDict"
+      },
+      {
+        "source": "python://src/matrix/semantics.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://src/matrix/semantics.py",
+        "target": "Set"
+      },
+      {
+        "source": "python://src/matrix/semantics.py",
+        "target": "Any"
+      },
+      {
+        "source": "python://src/matrix/semantics.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://src/matrix/semantics.py",
+        "target": "ast"
+      },
+      {
+        "source": "python://src/matrix/claudecode_snapshot.py",
+        "target": "dataclass"
+      },
+      {
+        "source": "python://src/matrix/claudecode_snapshot.py",
+        "target": "Dict"
+      },
+      {
+        "source": "python://src/matrix/claudecode_snapshot.py",
+        "target": "List"
+      },
+      {
+        "source": "python://src/matrix/semantic_overlay.py",
+        "target": "Kernel"
+      },
+      {
+        "source": "python://src/matrix/semantic_overlay.py",
+        "target": "networkx"
+      },
+      {
+        "source": "python://src/matrix/semantic_overlay.py",
+        "target": "pathlib"
+      },
+      {
+        "source": "python://src/matrix/semantic_overlay.py",
+        "target": "json"
+      },
+      {
+        "source": "python://src/matrix/semantic_overlay.py",
+        "target": "glob"
+      }
+    ]
+  },
+  "git": {
+    "latest_sha": "0510bf976ea1305c6945a2d7c7ff0a3d6d6208ef",
+    "authors": [
+      "jacobanthonysedgwick@gmail.com"
+    ],
+    "file_evolution": {}
+  }
+}

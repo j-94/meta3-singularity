@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  build-test:
+    name: Build, Lint, Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Version info
+        run: |
+          rustc --version
+          cargo --version
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy (deny warnings)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Build (release)
+        run: cargo build --release
+
+      - name: Test (locked deps)
+        run: cargo test --all --locked --no-fail-fast
+
+      - name: Job Summary (CI)
+        if: always()
+        run: |
+          {
+            echo "## CI Summary";
+            echo;
+            echo "- Ran: fmt check, clippy (deny warnings), build (release), tests (locked)";
+            echo "- Toolchain: $(rustc --version) | $(cargo --version)";
+            echo;
+            echo "### Dev Quickstart";
+            echo "- Fresh env: \`cp .env.example .env && ./scripts/dev_up.sh\`";
+            echo "- Docs: http://127.0.0.1:8080/docs | Swagger: http://127.0.0.1:8080/swagger-ui | Redoc: http://127.0.0.1:8080/docs/api/";
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>META-3 // MIRROR</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --glass: rgba(20, 20, 30, 0.6);
+      --border: rgba(255, 255, 255, 0.1);
+      --cyan: #00f0ff;
+      --magenta: #ff003c;
+      --text: #e0e6ed;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      margin: 0;
+      padding: 20px;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 60, 0.1) 0%, transparent 20%);
+    }
+
+    #app {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      height: 95vh;
+    }
+
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin: 0 0 20px 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--cyan), #fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 0.9rem;
+      color: var(--cyan);
+      margin-top: 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      color: var(--magenta);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    #feed {
+      overflow-y: auto;
+      flex-grow: 1;
+      padding-right: 5px;
+    }
+
+    .receipt {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid var(--cyan);
+      margin-bottom: 10px;
+      padding: 15px;
+      font-size: 0.8rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .receipt:hover {
+      border-left-color: var(--magenta);
+      transform: translateX(5px);
+    }
+
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .receipt-task {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .receipt-result {
+      color: var(--cyan);
+      white-space: pre-wrap;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    button.cyber-btn {
+      background: transparent;
+      border: 1px solid var(--magenta);
+      color: var(--magenta);
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: auto;
+      font-weight: bold;
+    }
+
+    button.cyber-btn:hover {
+      background: var(--magenta);
+      color: #fff;
+      box-shadow: 0 0 15px var(--magenta);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- SIDEBAR: SELF-AWARENESS -->
+    <div class="panel">
+      <h1>META-3 // REFLECTION</h1>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-val" id="total-runs">0</div>
+          <div class="stat-label">PHENOMENA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="latency">0ms</div>
+          <div class="stat-label">LATENCY</div>
+        </div>
+      </div>
+
+      <h2>SYSTEM STATE</h2>
+      <div id="system-status" style="margin-bottom: 20px; font-size: 0.8rem; color: #aaa;">
+        Initializing Cognitive Mirror...
+      </div>
+
+      <button class="cyber-btn" onclick="triggerSelfImprovement()">
+        ⚡ RECURSIVE UPDATE
+      </button>
+    </div>
+
+    <!-- MAIN: PHENOMENOLOGY STREAM -->
+    <div class="panel">
+      <h2>PHENOMENOLOGY STREAM (Ground Truth)</h2>
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script>
+    // Inline init to ensure it works even if dashboard.js is simple
+    if (typeof window.fetchStatus === 'undefined') {
+      // Include logic from mirror.html if dashboard.js is insufficient
+      const API_BASE = '';
+
+      async function fetchState() {
+        try {
+          const res = await fetch(API_BASE + '/nstar/hud?format=json');
+          const data = await res.json();
+          render(data);
+        } catch (e) {
+          console.error("Mirror Cracked:", e);
+          document.getElementById('system-status').innerText = "CONNECTION CRITICAL: " + e.message;
+        }
+      }
+
+      function render(data) {
+        document.getElementById('total-runs').innerText = data.length;
+        const totalLat = data.reduce((acc, item) => acc + (item.latency_s || 0), 0);
+        const avgLat = data.length ? (totalLat / data.length).toFixed(3) : 0;
+        document.getElementById('latency').innerText = (avgLat * 1000).toFixed(0) + 'ms';
+
+        document.getElementById('system-status').innerHTML = `
+                    STATUS: <span style="color:var(--cyan)">ONLINE</span><br>
+                    MODE: <span style="color:var(--magenta)">NEURO-SYMBOLIC</span><br>
+                    LAST: ${new Date().toLocaleTimeString()}
+                `;
+
+        const feed = document.getElementById('feed');
+        feed.innerHTML = '';
+
+        data.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'receipt';
+          el.innerHTML = `
+                        <div class="receipt-header">
+                            <span>${item.run_id || '???'}</span>
+                            <span>${new Date(item.ts).toLocaleTimeString()}</span>
+                        </div>
+                        <div class="receipt-task">${item.task || item.text || 'Unknown Task'}</div>
+                        <div class="receipt-result">${formatResult(item)}</div>
+                    `;
+          feed.appendChild(el);
+        });
+      }
+
+      function formatResult(item) {
+        if (item.best) return item.best.slice(0, 150) + (item.best.length > 150 ? '...' : '');
+        if (item.result) return item.result.slice(0, 150);
+        return JSON.stringify(item.adapt || {});
+      }
+
+      fetchState();
+      setInterval(fetchState, 5000);
+    }
+
+    async function triggerSelfImprovement() {
+      const btn = document.querySelector('button');
+      btn.innerText = "MODIFYING SELF...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/nstar/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            task: 'write path="ui/recursion.log" content="[SELF_REFLECT] The System observed its own reflection at ' + new Date().toISOString() + '"'
+          })
+        });
+        const json = await res.json();
+        alert("Recursive Signal Processed: " + json.result);
+      } catch (e) {
+        alert("Recursion Failed: " + e);
+      } finally {
+        btn.innerText = "⚡ RECURSIVE UPDATE";
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+
+</html>

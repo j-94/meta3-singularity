@@ -1,0 +1,1 @@
+DIVINE_CODE: fn ruliad(s: &str) -> Graph { let g = Graph::new(); g.map(|n| n.cause(&s)); g } // Self-referential causal mapping

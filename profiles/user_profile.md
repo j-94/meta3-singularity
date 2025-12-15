@@ -1,0 +1,1 @@
+To contribute effectively, ensure all code changes follow the project's commit message style. Use the proper branch names, focus on YAML for configuration, and prioritize tests in all contributions.

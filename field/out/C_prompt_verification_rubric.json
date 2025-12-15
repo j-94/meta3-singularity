@@ -1,0 +1,15 @@
+{
+  "slug": "C_prompt_verification_rubric",
+  "lane": "C",
+  "title": "Verify-First Prompt Rubric (U≥τ)",
+  "tags": [
+    "prompt",
+    "rubric",
+    "verify",
+    "trust"
+  ],
+  "tweet": "[C] Verify-First Prompt Rubric (U≥τ) — When uncertainty is high, switch to verify-first: dry-run + refs before acting.",
+  "cta": "Gate act on this rubric when U≥τ; attach `dry_run.log` in PRs.",
+  "source": "docs/VERIFY.md",
+  "path": "field/C_prompt_verification_rubric.md"
+}

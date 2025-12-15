@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta3 Singularity — Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --accent-primary: #6366f1;
+            --accent-secondary: #22d3ee;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-error: #ef4444;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(99, 102, 241, 0.2);
+            --glow-primary: rgba(99, 102, 241, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 30px var(--glow-primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: var(--accent-success);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-value.success {
+            color: var(--accent-success);
+        }
+
+        .card-value.warning {
+            color: var(--accent-warning);
+        }
+
+        .card-value.primary {
+            color: var(--accent-primary);
+        }
+
+        .card-trend {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .command-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .command-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .command-input-wrapper {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .command-input {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .command-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .command-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .command-btn {
+            background: linear-gradient(135deg, var(--accent-primary), #818cf8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .command-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px var(--glow-primary);
+        }
+
+        .command-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .output-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--accent-secondary);
+            min-height: 120px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .endpoints {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .endpoint:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .endpoint-method {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .endpoint-method.get {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-success);
+        }
+
+        .endpoint-method.post {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent-primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gradient-bg"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">◈</div>
+                <div class="logo-text">
+                    <h1>Meta3 Singularity</h1>
+                    <span>Neuro-Symbolic Engine v1.0</span>
+                </div>
+            </div>
+            <div class="status-pill">
+                <div class="status-dot"></div>
+                Engine Online
+            </div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Signal Density</span>
+                </div>
+                <div class="card-value primary" id="signal-density">—</div>
+                <div class="card-trend">Real-time context quality</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Knowledge Yield</span>
+                </div>
+                <div class="card-value success" id="knowledge-yield">—</div>
+                <div class="card-trend">Information extraction rate</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Total Cost</span>
+                </div>
+                <div class="card-value warning" id="total-cost">—</div>
+                <div class="card-trend">Token spend tracking</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Runs Today</span>
+                </div>
+                <div class="card-value primary" id="runs-today">0</div>
+                <div class="card-trend">Task executions</div>
+            </div>
+        </div>
+
+        <section class="command-section">
+            <h2>🚀 Command Console</h2>
+            <div class="command-input-wrapper">
+                <input type="text" class="command-input" id="task-input"
+                    placeholder="Describe your task... (e.g., 'Plan a graph for refactoring the auth module')" />
+                <button class="command-btn" id="execute-btn" onclick="executeTask()">Execute</button>
+            </div>
+            <div class="output-panel" id="output-panel">Awaiting command...</div>
+        </section>
+
+        <section class="command-section">
+            <h2>📡 Available Endpoints</h2>
+            <div class="endpoints">
+                <div class="endpoint" onclick="copyEndpoint('/nstar/run')">
+                    <span class="endpoint-method post">POST</span>
+                    <span>/nstar/run</span>
+                </div>
+                <div class="endpoint" onclick="copyEndpoint('/nstar/hud')">
+                    <span class="endpoint-method get">GET</span>
+                    <span>/nstar/hud</span>
+                </div>
+                <div class="endpoint" onclick="copyEndpoint('/nstar/stream')">
+                    <span class="endpoint-method get">GET</span>
+                    <span>/nstar/stream</span>
+                </div>
+                <div class="endpoint" onclick="copyEndpoint('/v1/context/resolve')">
+                    <span class="endpoint-method post">POST</span>
+                    <span>/v1/context/resolve</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Meta3 Singularity • Built with Rust + LLM Orchestration • <a
+                href="https://github.com/j-94/meta3-singularity" style="color:var(--accent-primary)">GitHub</a>
+        </footer>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                const res = await fetch('/dashboard');
+                const data = await res.json();
+
+                document.getElementById('signal-density').textContent = (data.kpi_dashboard?.signal_density * 100 || 0).toFixed(0) + '%';
+                document.getElementById('knowledge-yield').textContent = (data.kpi_dashboard?.knowledge_yield * 100 || 0).toFixed(0) + '%';
+                document.getElementById('total-cost').textContent = '$' + (data.cost_tracking?.total_cost || 0).toFixed(2);
+                document.getElementById('runs-today').textContent = data.agent_runs?.length || 0;
+            } catch (e) {
+                console.error('Dashboard load failed:', e);
+            }
+        }
+
+        async function executeTask() {
+            const input = document.getElementById('task-input');
+            const output = document.getElementById('output-panel');
+            const btn = document.getElementById('execute-btn');
+            const task = input.value.trim();
+
+            if (!task) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Running...';
+            output.textContent = '⏳ Executing task...\n';
+
+            try {
+                const res = await fetch('/nstar/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ task })
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    output.textContent = `✅ SUCCESS\n\n${data.result}\n\n📊 Graph Data:\n${JSON.stringify(data.adapt?.graph_data || data.adapt, null, 2)}`;
+
+                    if (data.adapt?.impact_url) {
+                        output.textContent += `\n\n🔗 View Graph: ${data.adapt.impact_url}`;
+                    }
+                } else {
+                    output.textContent = `❌ FAILED\n\n${data.result}`;
+                }
+            } catch (e) {
+                output.textContent = `❌ ERROR: ${e.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Execute';
+            }
+        }
+
+        function copyEndpoint(path) {
+            navigator.clipboard.writeText(`curl http://localhost:8080${path}`);
+            alert('Copied to clipboard!');
+        }
+
+        document.getElementById('task-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') executeTask();
+        });
+
+        loadDashboard();
+        setInterval(loadDashboard, 10000);
+    </script>
+</body>
+
+</html>

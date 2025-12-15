@@ -1,0 +1,14 @@
+# SCIENTIFIC VALIDATION: RETRIEVAL ACCURACY
+
+| Query | Expected | Baseline (Keyword) | Experiment (Vector) | Result |
+|-------|----------|--------------------|---------------------|--------|
+| spin up a container platform on aws | KUBERNETES_DEPLOYER | MISS | REACT_COMPONENT_GEN | ❌ |
+| turn my spreadsheet into binary format | DATA_SCIENCE_ETL | DATA_SCIENCE_ETL | MISS | ❌ |
+| code me a website login form | REACT_COMPONENT_GEN | MISS | REACT_COMPONENT_GEN | 🏆 (Vector Wins) |
+| make me a pizza | None | MISS | REACT_COMPONENT_GEN | ❌ |
+
+**Accuracy**: 1/4 (25.0%)
+
+## Conclusion from Data
+- **Baseline**: Fails on multi-word distribution if exact phrases aren't contiguous.
+- **Vector**: Scoring (0.0 - 1.0) allows for fuzzy thresholds, whereas Keyword is Binary.

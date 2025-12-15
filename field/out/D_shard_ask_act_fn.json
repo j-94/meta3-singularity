@@ -1,0 +1,15 @@
+{
+  "slug": "D_shard_ask_act_fn",
+  "lane": "D",
+  "title": "Ask–Act Gate Function (Rust)",
+  "tags": [
+    "code",
+    "rust",
+    "kernel",
+    "safety"
+  ],
+  "tweet": "[D] Ask–Act Gate Function (Rust) — ",
+  "cta": "Port this function to your loop’s language and wire it at boundaries.",
+  "source": "src/engine/kernel.rs",
+  "path": "field/D_shard_ask_act_fn.md"
+}

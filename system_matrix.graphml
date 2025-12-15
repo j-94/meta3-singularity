@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><graph edgedefault="directed"><node id="analyze_payloads.py"/>
+<node id="collections"/>
+<node id="deep_scan.py"/>
+<node id="pathlib"/>
+<node id="scan_desktop.py"/>
+<node id="search_runner.py"/>
+<node id="__future__"/>
+<node id="dataclasses"/>
+<node id="typing"/>
+<node id="prompt_baker.py"/>
+<node id="datetime"/>
+<node id="heuristic_refinement.py"/>
+<node id="analyze_utir.py"/>
+<node id="scripts/semantic_scan.py"/>
+<node id="scripts/graph_platform_viewer.py"/>
+<node id="scripts/shell_analyzer.py"/>
+<node id="scripts/solve_tsp.py"/>
+<node id="scripts/meta5_symbiotic_ui.py"/>
+<node id="flask"/>
+<node id="flask_socketio"/>
+<node id="scripts/analyze_langextract_backup.py"/>
+<node id="scripts/strategic_report.py"/>
+<node id="scripts/bench_kernel.py"/>
+<node id="convex"/>
+<node id="scripts/inject_matrix.py"/>
+<node id="scripts/fidelity_explorer.py"/>
+<node id="scripts/syntax_matrix.py"/>
+<node id="onboarded/scripts/graph_platform_viewer.py"/>
+<node id="onboarded/scripts/meta5_symbiotic_ui.py"/>
+<node id="runs/graphs/generate_graph_index.py"/>
+<node id="test-meta5-clone/scripts/graph_platform_viewer.py"/>
+<node id="test-meta5-clone/scripts/solve_tsp.py"/>
+<node id="test-meta5-clone/scripts/meta5_symbiotic_ui.py"/>
+<node id="src/system_matrix_meta3.py"/>
+<node id="ruliad.kernel"/>
+<node id="src/deepnote_semantic_map.py"/>
+<node id="src/meta3/system_matrix.py"/>
+<node id="kernel"/>
+<node id="src/semantics/applyai_matrix.py"/>
+<node id="itertools"/>
+<node id="src/system_matrix/deepnote_meta.py"/>
+<node id="src/codewizard/matrix.py"/>
+<node id="src/matrix/semantics.py"/>
+<node id="src/matrix/claudecode_snapshot.py"/>
+<node id="src/matrix/emer_j4cob_map.py"/>
+<node id="src/matrix/semantic_overlay.py"/>
+<node id="ruliad"/>
+<edge source="analyze_payloads.py" target="collections"/>
+<edge source="deep_scan.py" target="pathlib"/>
+<edge source="scan_desktop.py" target="pathlib"/>
+<edge source="search_runner.py" target="__future__"/>
+<edge source="search_runner.py" target="dataclasses"/>
+<edge source="search_runner.py" target="pathlib"/>
+<edge source="search_runner.py" target="typing"/>
+<edge source="prompt_baker.py" target="__future__"/>
+<edge source="prompt_baker.py" target="dataclasses"/>
+<edge source="prompt_baker.py" target="datetime"/>
+<edge source="prompt_baker.py" target="pathlib"/>
+<edge source="prompt_baker.py" target="typing"/>
+<edge source="heuristic_refinement.py" target="__future__"/>
+<edge source="heuristic_refinement.py" target="dataclasses"/>
+<edge source="heuristic_refinement.py" target="pathlib"/>
+<edge source="heuristic_refinement.py" target="typing"/>
+<edge source="analyze_utir.py" target="collections"/>
+<edge source="analyze_utir.py" target="datetime"/>
+<edge source="scripts/semantic_scan.py" target="typing"/>
+<edge source="scripts/graph_platform_viewer.py" target="datetime"/>
+<edge source="scripts/shell_analyzer.py" target="pathlib"/>
+<edge source="scripts/solve_tsp.py" target="pathlib"/>
+<edge source="scripts/meta5_symbiotic_ui.py" target="flask"/>
+<edge source="scripts/meta5_symbiotic_ui.py" target="flask_socketio"/>
+<edge source="scripts/analyze_langextract_backup.py" target="pathlib"/>
+<edge source="scripts/strategic_report.py" target="collections"/>
+<edge source="scripts/strategic_report.py" target="pathlib"/>
+<edge source="scripts/bench_kernel.py" target="convex"/>
+<edge source="scripts/inject_matrix.py" target="pathlib"/>
+<edge source="scripts/fidelity_explorer.py" target="pathlib"/>
+<edge source="scripts/syntax_matrix.py" target="pathlib"/>
+<edge source="onboarded/scripts/graph_platform_viewer.py" target="datetime"/>
+<edge source="onboarded/scripts/meta5_symbiotic_ui.py" target="flask"/>
+<edge source="onboarded/scripts/meta5_symbiotic_ui.py" target="flask_socketio"/>
+<edge source="runs/graphs/generate_graph_index.py" target="datetime"/>
+<edge source="test-meta5-clone/scripts/graph_platform_viewer.py" target="datetime"/>
+<edge source="test-meta5-clone/scripts/solve_tsp.py" target="pathlib"/>
+<edge source="test-meta5-clone/scripts/meta5_symbiotic_ui.py" target="flask"/>
+<edge source="test-meta5-clone/scripts/meta5_symbiotic_ui.py" target="flask_socketio"/>
+<edge source="src/system_matrix_meta3.py" target="__future__"/>
+<edge source="src/system_matrix_meta3.py" target="dataclasses"/>
+<edge source="src/system_matrix_meta3.py" target="ruliad.kernel"/>
+<edge source="src/system_matrix_meta3.py" target="typing"/>
+<edge source="src/deepnote_semantic_map.py" target="pathlib"/>
+<edge source="src/meta3/system_matrix.py" target="__future__"/>
+<edge source="src/meta3/system_matrix.py" target="typing"/>
+<edge source="src/meta3/system_matrix.py" target="kernel"/>
+<edge source="src/semantics/applyai_matrix.py" target="itertools"/>
+<edge source="src/semantics/applyai_matrix.py" target="collections"/>
+<edge source="src/system_matrix/deepnote_meta.py" target="typing"/>
+<edge source="src/system_matrix/deepnote_meta.py" target="dataclasses"/>
+<edge source="src/codewizard/matrix.py" target="typing"/>
+<edge source="src/matrix/semantics.py" target="typing"/>
+<edge source="src/matrix/semantics.py" target="dataclasses"/>
+<edge source="src/matrix/claudecode_snapshot.py" target="dataclasses"/>
+<edge source="src/matrix/claudecode_snapshot.py" target="typing"/>
+<edge source="src/matrix/emer_j4cob_map.py" target="pathlib"/>
+<edge source="src/matrix/semantic_overlay.py" target="ruliad"/>
+</graph></graphml>

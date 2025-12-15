@@ -1,0 +1,10 @@
+{
+    "name": "REACT_FRONTEND_GEN",
+    "description": "Generates React components and buttons using functional components.",
+    "trigger_phrases": [
+        "react button",
+        "frontend component",
+        "make a react"
+    ],
+    "ops": []
+}

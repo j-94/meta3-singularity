@@ -1,0 +1,54 @@
+name: Validate Golden
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        suite: [wolfram_unity]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install jq
+        run: sudo apt-get update -y && sudo apt-get install -y jq
+      - name: Start server and wait
+        run: |
+          ( RUST_LOG=warn cargo run --bin one-engine & echo $! > server.pid )
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/health && break || sleep 1
+          done
+      - name: Validate golden suite
+        run: |
+          curl -s -X POST -H 'content-type: application/json' \
+            http://127.0.0.1:8080/validate_golden -d '{"name":"${{ matrix.suite }}"}' \
+            | tee golden.${{ matrix.suite }}.json
+      - name: Stop server
+        if: always()
+        run: kill $(cat server.pid) || true
+      - name: Upload golden result
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-${{ matrix.suite }}.json
+          path: golden.${{ matrix.suite }}.json
+      - name: Job Summary (Golden)
+        run: |
+          FILE=golden.${{ matrix.suite }}.json
+          SCORE=$(jq -r '.metacognitive_score // empty' "$FILE" || true)
+          PASSED=$(jq -r '.passed // empty' "$FILE" || echo "")
+          FAILED=$(jq -r '.failed // empty' "$FILE" || echo "")
+          {
+            echo "## Golden Validation";
+            echo;
+            echo "- Suite: ${{ matrix.suite }}";
+            if [ -n "$SCORE" ]; then echo "- Score: $SCORE"; fi
+            if [ -n "$PASSED" ]; then echo "- Cases: $PASSED passed / ${FAILED:-?} failed"; fi
+            echo "- Artifact: $FILE (attached)";
+          } >> "$GITHUB_STEP_SUMMARY"

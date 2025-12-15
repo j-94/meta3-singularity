@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>META-3 // COCKPIT</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --glass: rgba(20, 20, 30, 0.7);
+      --border: rgba(255, 255, 255, 0.1);
+      --cyan: #00f0ff;
+      --magenta: #ff003c;
+      --text: #e0e6ed;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 85% 85%, rgba(255, 0, 60, 0.05) 0%, transparent 25%);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      grid-template-rows: 1fr;
+      gap: 20px;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .status-active { color: var(--magenta); text-shadow: 0 0 5px var(--magenta); }
+    .status-grounded { color: var(--cyan); text-shadow: 0 0 5px var(--cyan); }
+
+    /* Ruliad Scope Canvas */
+    #ruliad-scope {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Log Overlay */
+    .log-stream {
+      font-size: 0.7rem;
+      line-height: 1.4;
+      padding: 15px;
+      overflow-y: auto;
+      height: 100%;
+      color: rgba(255,255,255,0.7);
+    }
+    .log-entry { margin-bottom: 4px; border-left: 2px solid transparent; padding-left: 8px; }
+    .log-write { border-color: var(--magenta); color: #ffebef; }
+    .log-read { border-color: var(--cyan); color: #e0faff; }
+  </style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- PRIMARY SCOPE: PHENOMENOLOGY ENGINE -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Ruliad Scope // Visual Cortex</span>
+      <span id="system-status" class="status-grounded">LISTENING</span>
+    </div>
+    <canvas id="ruliad-scope"></canvas>
+  </div>
+
+  <!-- SECONDARY PANEL: RAW STREAM -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Genesis Log</span>
+    </div>
+    <div class="log-stream" id="log-container">
+      <!-- Logs injected here -->
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * PHENOMENOLOGY ENGINE (Client-Side)
+ * Connects to 'genesis.log', parses entropy, visualizes particles.
+ */
+
+const canvas = document.getElementById('ruliad-scope');
+const ctx = canvas.getContext('2d');
+const logContainer = document.getElementById('log-container');
+const statusLabel = document.getElementById('system-status');
+
+// Physics Constants
+const CYAN = {r:0, g:240, b:255};   // Read/Grounding
+const MAGENTA = {r:255, g:0, b:60}; // Write/Entropy
+let particles = [];
+let lastLogSize = 0;
+let shockwaveActive = 0;
+
+// Resizer
+function resize() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = canvas.parentElement.clientHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Particle Class
+class Particle {
+  constructor(x, y, colorType, intensity) {
+    this.x = x;
+    this.y = y;
+    this.vx = (Math.random() - 0.5) * 4;
+    this.vy = (Math.random() - 0.5) * 4;
+    this.life = 1.0;
+    this.decay = 0.01 + (Math.random() * 0.02);
+    this.color = colorType === 'write' ? MAGENTA : CYAN;
+    this.size = (Math.random() * 3 + 1) * intensity;
+  }
+
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life -= this.decay;
+    // Drag
+    this.vx *= 0.95;
+    this.vy *= 0.95;
+  }
+
+  draw(ctx) {
+    const {r, g, b} = this.color;
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${this.life})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// Logic Parser
+async function fetchLogs() {
+  try {
+    // In a real environment, this fetches the file. 
+    // Retaining mock for visual init if file missing, but attempting fetch.
+    const response = await fetch('genesis.log');
+    if (!response.ok) throw new Error("No Log");
+    const text = await response.text();
+    
+    if (text.length > lastLogSize) {
+      const newContent = text.substring(lastLogSize);
+      parseContent(newContent);
+      lastLogSize = text.length;
+    }
+  } catch (e) {
+    // console.log("Waiting for engine...");
+  }
+}
+
+function parseContent(content) {
+  const lines = content.split('\n').filter(l => l.trim());
+  
+  lines.forEach(line => {
+    // 1. Text Update
+    const div = document.createElement('div');
+    div.className = 'log-entry';
+    div.innerText = line.substring(0, 100); // Truncate for UI
+    logContainer.prepend(div);
+    if (logContainer.children.length > 50) logContainer.lastChild.remove();
+
+    // 2. Physics Trigger
+    const isWrite = line.includes('write') || line.includes('Mutating');
+    const type = isWrite ? 'write' : 'read';
+    
+    if (isWrite) {
+        div.classList.add('log-write');
+        statusLabel.innerText = "MUTATING (ENTROPY)";
+        statusLabel.className = "status-active";
+    } else {
+        div.classList.add('log-read');
+        statusLabel.innerText = "OBSERVING (GROUNDING)";
+        statusLabel.className = "status-grounded";
+    }
+
+    // Spawn Particles
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    for(let i=0; i<5; i++) {
+        particles.push(new Particle(cx, cy, type, 1.5));
+    }
+
+    // 3. Shockwave
+    if (line.includes("PHYSICS GATE BLOCKED")) {
+        triggerShockwave();
+    }
+  });
+}
+
+function triggerShockwave() {
+    shockwaveActive = 1.0;
+    // Explosion of particles
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    for(let i=0; i<50; i++) {
+        const p = new Particle(cx, cy, 'write', 3.0);
+        p.vx *= 5; p.vy *= 5;
+        particles.push(p);
+    }
+}
+
+// Render Loop
+function animate() {
+  // Fade effect
+  ctx.fillStyle = 'rgba(5, 5, 5, 0.2)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Shockwave
+  if (shockwaveActive > 0.01) {
+      ctx.strokeStyle = `rgba(255, 0, 60, ${shockwaveActive})`;
+      ctx.lineWidth = 50 * (1 - shockwaveActive) + 2;
+      ctx.beginPath();
+      ctx.arc(canvas.width/2, canvas.height/2, 500 * (1-shockwaveActive), 0, Math.PI*2);
+      ctx.stroke();
+      shockwaveActive *= 0.9;
+  }
+
+  // Particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    particles[i].update();
+    particles[i].draw(ctx);
+    if (particles[i].life <= 0) particles.splice(i, 1);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+// Bootstrap
+setInterval(fetchLogs, 1000);
+animate();
+
+</script>
+</body>
+</html>

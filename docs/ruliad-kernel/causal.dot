@@ -1,0 +1,31 @@
+digraph causal {
+rankdir=LR;
+  n0 [label="01"];
+  n1 [label="10"];
+  n2 [label="011"];
+  n3 [label="101"];
+  n4 [label="110"];
+  n5 [label="0111"];
+  n6 [label="1011"];
+  n7 [label="1101"];
+  n8 [label="01111"];
+  n9 [label="1110"];
+  n10 [label="10111"];
+  n11 [label="11011"];
+  n12 [label="011111"];
+  n0 -> n1 [label="01"];
+  n1 -> n2 [label="10"];
+  n2 -> n3 [label="01"];
+  n3 -> n4 [label="01"];
+  n3 -> n5 [label="10"];
+  n5 -> n6 [label="01"];
+  n4 -> n6 [label="10"];
+  n6 -> n7 [label="01"];
+  n6 -> n8 [label="10"];
+  n7 -> n9 [label="01"];
+  n7 -> n10 [label="10"];
+  n8 -> n10 [label="01"];
+  n10 -> n11 [label="01"];
+  n10 -> n12 [label="10"];
+  n9 -> n11 [label="10"];
+}

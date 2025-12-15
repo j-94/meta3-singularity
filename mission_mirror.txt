@@ -1,0 +1,5 @@
+MISSION: Operation Mirror. 
+1. Check if 'src/main.rs' is configured to serve static files from 'ui/'. If not, add the route.
+2. Create 'ui/index.html' and 'ui/dashboard.js'.
+3. The Dashboard must fetch system status from the Kernel and visualize the 'Phenomenology' (Git status) and 'Reflex Status' (Latency).
+4. Prove it works by returning the URL.

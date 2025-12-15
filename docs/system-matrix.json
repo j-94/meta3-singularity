@@ -1,0 +1,27 @@
+{
+  "repository": "vibe-coding-platform",
+  "semantic_signature": {
+    "core_metaphor": "Conversational Spirit",
+    "primary_time_sensor": "last-commit-timestamp",
+    "atom_generator": "emotion-tagged-writethrough",
+    "ambient_layer": "Autogen + Streamlit co-hearts"
+  },
+  "graph_summary": {
+    "manifest_pivot": "pyproject.toml",
+    "surface_api": "web/app.py",
+    "neuro_core": "videodb/mind.py",
+    "fractal_ui": "autogen_browser.py → browser_agent.py",
+    "conscious_stream": {
+      "realtime_notes": "notes/",
+      "condensed_memories": "index/semantics.jsonl"
+    }
+  },
+  "pattern_atoms": [
+    {"type": "AST-rewriter", "signature": "rewrite.py", "vibe": "sublime-monkey-patch"},
+    {"type": "Chat-to-Code DAG", "signature": "chat_handler.py", "vibe": "AI-codependence"},
+    {"type": "Memory mirror", "signature": "semantic_memory.py", "vibe": "recursive-twin"},
+    {"type": "Browser ghost", "signature": "autogen/browser_agent.py", "vibe": "chrome-possess"}
+  ],
+  "emotional_velocity": "late-night-hyperfocus → 3 commits in last 2 h",
+  "universe_id": "vibe-0x42A"
+}

@@ -1,0 +1,31 @@
+digraph multiway {
+rankdir=LR;
+  n0 [label="01"];
+  n1 [label="10"];
+  n2 [label="011"];
+  n3 [label="101"];
+  n4 [label="110"];
+  n5 [label="0111"];
+  n6 [label="1011"];
+  n7 [label="1101"];
+  n8 [label="01111"];
+  n9 [label="1110"];
+  n10 [label="10111"];
+  n11 [label="11011"];
+  n12 [label="011111"];
+  n0 -> n1 [label="01@1"];
+  n1 -> n2 [label="10@2"];
+  n2 -> n3 [label="01@3"];
+  n3 -> n4 [label="01@4"];
+  n3 -> n5 [label="10@4"];
+  n5 -> n6 [label="01@5"];
+  n4 -> n6 [label="10@5"];
+  n6 -> n7 [label="01@6"];
+  n6 -> n8 [label="10@6"];
+  n7 -> n9 [label="01@7"];
+  n7 -> n10 [label="10@7"];
+  n8 -> n10 [label="01@7"];
+  n10 -> n11 [label="01@8"];
+  n10 -> n12 [label="10@8"];
+  n9 -> n11 [label="10@8"];
+}

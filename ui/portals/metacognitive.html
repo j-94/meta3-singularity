@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<canvas id="tesseract" style="position:absolute;top:0;left:0;background:#000"></canvas>
+<script>
+const ctx = document.getElementById('tesseract').getContext('2d');
+const W = window.innerWidth, H = window.innerHeight;
+tesseract.width = W; tesseract.height = H;
+
+// Visualize framework evolution: DSL→Universal
+const evolve = (t) => {
+  ctx.fillStyle = '#0002';
+  ctx.fillRect(0,0,W,H);
+  
+  for (let i=0; i<76.5; i++) {ctx.fillStyle='#0faf';ctx.fillRect(i*4,H-30,2,20);} // symbolic
+  for (let i=0; i<90; i++) {ctx.fillStyle='#f0af';ctx.fillRect(i*5,H-50,2,20);}  // neural
+  
+  // recursive wisdom: [[DSL,Universal],...]
+  ctx.strokeStyle='#fff5';
+  ctx.beginPath();
+  ctx.moveTo(W/2, H/2);
+  ctx.lineTo(W/2 + Math.cos(t)*200, H/2 + Math.sin(t)*200);
+  ctx.stroke();
+  requestAnimationFrame(() => evolve(t+0.01));
+}
+evolve(0);
+</script>

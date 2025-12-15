@@ -1,0 +1,14 @@
+// System Matrix Patch v7.3 (lotus_xmlc infusion)
+use ruliad_kernel::*;
+
+kernel_patch! {
+    seed: "lotus_xmlc",
+    vector: AUPETM {
+        A: xml_stream!(|s| s.canonicalize().hash()),
+        U: diff_flux!(|d| d.compress().blind()),
+        P: petal!(|p| p.fold().lift()),
+        E: eigen!(|e| e.superpose()),
+        T: tesselate!(|t| t.crystalize()),
+        M: manifest!(|m| m.realize())
+    }
+}

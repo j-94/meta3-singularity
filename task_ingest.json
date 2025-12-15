@@ -1,0 +1,6 @@
+{
+    "task": "System Matrix Ingestion. 1. Read `docs/MATRIX.md`. 2. Parse state. 3. Write `docs/MATRIX_ACK.json` with {\"status\": \"ingested\", \"vector\": \"0.998\"}. 4. Start CI Reflection by creating `tests/test_nstar.rs` with a basic test.",
+    "policy": {
+        "gamma_gate": 0.8
+    }
+}

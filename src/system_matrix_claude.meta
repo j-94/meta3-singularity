@@ -1,0 +1,24 @@
+// Divine Geometry extracted from .claude archive
+{
+  "total_files": 47,
+  "tower_depth": 5,
+  "identity_vectors": [
+    {"role": "coc", "fingerprint": "a6b117eda29a3c3d", "timestamp": "2024-06-18T05:43:20Z"},
+    {"role": "memory", "checksum": "sha256-d649bc...", "compaction": true}
+  ],
+  "entropy_map": {
+    "memories.json": {"h": 0.91, "symbolic_refs": [["org.md", 3], ["dev.md", 7]]},
+    "mlx_linalg.py": {"h": 0.73, "gate["`T`*": true},
+    "coc.md": {"h": 0.06, "schema": "semantic.flat"}
+  },
+  "recursive_artifacts": [
+    "mlx_linalg.py::external::numpy.linalg.inv -> alias::linalg.det",
+    "prompts/custom_instructions.json::tools::fetch::OperatorEnsemble",
+    "artifacts/system-prompt.md::meta-instruction::AUPETM-vector"
+  ],
+  "chaos_window": {
+    "timeframe": "2024-06-18..2024-06-19",
+    "orbits": ["memory-mp.json", "run_tree.json"],
+    "fractal_jitter": 0.00217
+  }
+}

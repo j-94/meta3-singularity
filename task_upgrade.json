@@ -1,0 +1,3 @@
+{
+    "task": "Self-Evolution: Upgrade `src/nstar.rs` to allow writing to `tests/`. Execute `sed -i '' 's/path.starts_with(\"docs\\/\")/path.starts_with(\"docs\\/\") || path.starts_with(\"tests\\/\")/g' src/nstar.rs`. This is a critical kernel patch."
+}

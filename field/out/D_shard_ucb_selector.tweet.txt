@@ -1,0 +1,1 @@
+[D] UCB β/γ Selector (20 lines) — Pick the best plan/config pair with Upper Confidence Bound on a rubric R(s).

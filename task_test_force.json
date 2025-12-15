@@ -1,0 +1,14 @@
+{
+    "task": "CI Reflection Phase 1: Write a Rust integration test to `tests/test_nstar.rs`. Content should import `crate::nstar` and test the `nstar_run_handler` if possible, or just a basic `#[tokio::test]` that asserts 1+1=2 to start.",
+    "policy": {
+        "gamma_gate": 0.1,
+        "branches": 1,
+        "ops": [
+            {
+                "op": "write",
+                "path": "tests/test_nstar.rs",
+                "content": "#[cfg(test)]\nmod tests {\n    #[tokio::test]\n    async fn test_sanity_check() {\n        assert_eq!(1 + 1, 2);\n    }\n}"
+            }
+        ]
+    }
+}

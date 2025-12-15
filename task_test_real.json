@@ -1,0 +1,3 @@
+{
+    "task": "Perform CI Reflection. You must WRITE a file to `tests/test_nstar.rs`. The content must be: \n#[tokio::test]\nasync fn test_matrix_ingest() {\n    assert!(true);\n}\n. Use the 'write' op."
+}

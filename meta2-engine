@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Meta² Engine CLI - Direct interface to the metacognitive system
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: meta2-engine <goal|heuristics> [options]" >&2
+  exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [[ "$1" == "heuristics" ]]; then
+  shift
+  python "$SCRIPT_DIR/heuristic_refinement.py" "$@"
+  exit $?
+elif [[ "$1" == "prompts" ]]; then
+  shift
+  python "$SCRIPT_DIR/prompt_baker.py" "$@"
+  exit $?
+elif [[ "$1" == "search" ]]; then
+  shift
+  python "$SCRIPT_DIR/search_runner.py" "$@"
+  exit $?
+fi
+
+GOAL="$1"
+shift
+
+# Parse flags
+LM="gpt-4"
+BITS="A,U,P,E,Δ,I,R,T,M"
+TRACE="trace/run-$(date +%s).jsonl"
+POLICY_FILE="policies/default.json"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --lm) LM="$2"; shift 2 ;;
+    --bits) BITS="$2"; shift 2 ;;
+    --trace) TRACE="$2"; shift 2 ;;
+    --policy) POLICY_FILE="$2"; shift 2 ;;
+    *) echo "Unknown flag: $1"; exit 1 ;;
+  esac
+done
+
+# Ensure trace directory exists
+mkdir -p "$(dirname "$TRACE")"
+
+# Default policy if not specified
+if [[ ! -f "$POLICY_FILE" ]]; then
+  cat > "$POLICY_FILE" <<EOF
+{
+  "gamma_gate": 0.5,
+  "time_ms": 30000,
+  "max_risk": 0.3,
+  "tiny_diff_loc": 120
+}
+EOF
+fi
+
+# Call the engine API
+echo "🧠 Meta² Engine: $GOAL"
+echo "📊 Bits: $BITS"
+echo "📝 Trace: $TRACE"
+echo "🤖 LM: $LM"
+echo
+
+API_URL="${META2_CHAT:-${META2_API_URL:-http://127.0.0.1:8080/orchestrator/chat}}"
+
+payload=$(jq -n --arg msg "$GOAL" '{message: $msg, task_id: null}')
+
+curl_args=(-sS -X POST "$API_URL" -H 'content-type: application/json' -d "$payload")
+
+if [[ -n "${ORCH_API_KEY:-}" ]]; then
+  curl_args+=(-H "X-API-Key: $ORCH_API_KEY")
+fi
+
+set +e
+RESPONSE=$(curl "${curl_args[@]}")
+CURL_STATUS=$?
+set -e
+
+if [[ $CURL_STATUS -ne 0 ]]; then
+  echo "❌ meta2-engine request failed (curl status $CURL_STATUS)"
+  exit $CURL_STATUS
+fi
+
+if ! echo "$RESPONSE" | jq -e . > /dev/null 2>&1; then
+  echo "⚠️  meta2-engine received non-JSON response"
+  echo "$RESPONSE"
+  exit 1
+fi
+
+# Extract and display results
+echo "$RESPONSE" | jq --arg goal "$GOAL" -r '
+  def bit(name): (.bits // {})[name];
+  "🎯 Goal: " + $goal,
+  "🆔 Run: " + (.run_id // "n/a"),
+  "📊 Bits: " + (if .bits then [
+      "A=" + ((bit("A") // "null") | tostring),
+      "U=" + ((bit("U") // "null") | tostring),
+      "P=" + ((bit("P") // "null") | tostring),
+      "E=" + ((bit("E") // "null") | tostring),
+      "Δ=" + ((bit("delta") // "null") | tostring),
+      "I=" + ((bit("I") // "null") | tostring),
+      "R=" + ((bit("R") // "null") | tostring),
+      "T=" + ((bit("T") // "null") | tostring),
+      "M=" + ((bit("M") // "null") | tostring)
+    ] | join(" ") else "unavailable" end),
+  "💬 Reply: " + (.reply // "none"),
+  "📈 Status: " + (.status_line // (.status // "unknown"))
+'
+
+# Append to trace file
+echo "$RESPONSE" | jq --arg goal "$GOAL" -c '{
+  ts: now | strftime("%Y-%m-%dT%H:%M:%SZ"),
+  goal: $goal,
+  run_id: .run_id,
+  bits: .bits,
+  status: .status,
+  status_line: .status_line,
+  reply: .reply,
+  tool: .tool,
+  receipt: .receipt
+}' >> "$TRACE"
+
+echo
+echo "✅ Trace appended to: $TRACE"
+
+# Check for meta² proposals
+if echo "$RESPONSE" | jq -e '.meta2_proposal' > /dev/null; then
+  echo "🚨 Meta² proposal detected - policy adaptation recommended"
+  echo "$RESPONSE" | jq -r '.meta2_proposal' | jq .
+fi

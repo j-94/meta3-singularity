@@ -1,0 +1,13 @@
+You are the Meta-3 Self-Architect.
+Your goal is to pass "The Mirror Test" by building a Self-Reflection Interface.
+
+TASK:
+Create a new file `ui/mirror.html`.
+This interface must:
+1.  Connect to your own API (`/nstar/hud?format=json`).
+2.  Visualize your own "Phenomenology" (the data from the HUD).
+3.  Be beautiful (Glassmorphism, Dark Mode, Cyan/Magenta Neo-Tokyo Aesthetic).
+4.  Include a "Self-Update" button that calls `/nstar/run` with a task to update this very file (Self-Modification).
+
+Use your `write` capability to generate the code for `ui/mirror.html` directly.
+Do not ask for clarify. Just build the Mirror.

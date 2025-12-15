@@ -1,0 +1,1 @@
+Read research/ folder and src/nstar.rs. Then write a comprehensive README.md for the Meta-3 Engine explaining the architecture.

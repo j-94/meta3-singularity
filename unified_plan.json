@@ -1,0 +1,1 @@
+{"ok":true,"result":"Processing...","policy":{"branches":1,"explore_budget":0.15},"adapt":{"changed":true,"impact_url":null,"ops_summary":"Wrote 316 bytes to src/uak/mod.rs; Wrote 180 bytes to ui/gateway.ts; Blocked unsafe write to onboarded/uak.arch.json"}}

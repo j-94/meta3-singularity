@@ -1,0 +1,14 @@
+target/
+**/*.DS_Store
+*.log
+engine_pid
+latest_hud.html
+trace/
+_output/
+_external/
+runs/
+ui/genesis.log
+*.jsonl
+.secret_ignore
+.secret_ignore
+sk-or-v1

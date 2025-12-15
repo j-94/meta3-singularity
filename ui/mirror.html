@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>META-3 FRACTAL MIRROR</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Courier New', Courier, monospace; }
+        
+        /* HUD Layer */
+        #hud { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            color: #0f0; 
+            pointer-events: none; 
+            z-index: 10; 
+            text-align: right;
+        }
+        .metric { margin-bottom: 5px; text-shadow: 0 0 5px #0f0; font-weight: bold; }
+        
+        /* Chat Overlay (Glassmorphism) */
+        #chat-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400px;
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-right: 1px solid rgba(0, 255, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        }
+
+        #chat-header {
+            padding: 15px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+            color: #0f0;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: rgba(0, 20, 0, 0.5);
+        }
+
+        #chat-log {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Scrollbar Styling */
+        #chat-log::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-log::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        #chat-log::-webkit-scrollbar-thumb {
+            background: rgba(0,255,0,0.3);
+            border-radius: 3px;
+        }
+
+        /* Chat Bubbles */
+        .bubble {
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+            word-wrap: break-word;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .type-turn {
+            border-left: 3px solid #00ff00;
+            background: rgba(0, 50, 0, 0.4);
+            color: #ccffcc;
+            align-self: flex-start;
+            width: 90%;
+        }
+
+        .type-thought {
+            border-left: 3px solid #00ffff;
+            background: rgba(0, 50, 50, 0.3);
+            color: #ccffff;
+            font-style: italic;
+            align-self: flex-start;
+            width: 85%;
+            margin-left: 10px;
+        }
+
+        .type-tool {
+            border-left: 3px solid #ffaa00;
+            background: rgba(50, 30, 0, 0.3);
+            color: #ffdcaa;
+            align-self: flex-start;
+            width: 85%;
+            margin-left: 10px;
+            font-family: monospace;
+        }
+
+        .meta-timestamp {
+            font-size: 9px;
+            opacity: 0.5;
+            margin-bottom: 3px;
+            display: block;
+        }
+    </style>
+    <!-- Load Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Left Chat Panel -->
+    <div id="chat-overlay">
+        <div id="chat-header">GENESIS LOG STREAM</div>
+        <div id="chat-log">
+            <!-- Logs injected here -->
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="metric">META-3 MIRROR // v2.0</div>
+        <div class="metric">ENTROPY: <span id="entropy-val">CALC...</span></div>
+        <div class="metric">STATUS: <span id="state-val">ACTIVE</span></div>
+    </div>
+
+    <script>
+        // --- 1. THREE.JS BACKGROUND ---
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000000, 0.02);
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+        
+        // Adjust camera to account for chat sidebar overlap
+        camera.position.z = 5;
+        // Shift view slightly right so the cube isn't hidden by the chat
+        camera.setViewOffset(window.innerWidth, window.innerHeight, -100, 0, window.innerWidth, window.innerHeight);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 2);
+        scene.add(ambientLight);
+        const dirLight = new THREE.DirectionalLight(0x00ff00, 0.5);
+        dirLight.position.set(10, 10, 10);
+        scene.add(dirLight);
+
+        // Cube Group
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshPhongMaterial({ 
+            color: 0x222222, 
+            wireframe: true, 
+            transparent: true, 
+            opacity: 0.3,
+            emissive: 0x00ff00,
+            emissiveIntensity: 0.1
+        });
+
+        const cubes = [];
+        // Generate Fractal-ish structure
+        for(let i=0; i<30; i++) {
+            const mesh = new THREE.Mesh(geometry, material.clone());
+            mesh.position.set((Math.random()-0.5)*8, (Math.random()-0.5)*8, (Math.random()-0.5)*8);
+            mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+            const s = Math.random() * 1.5;
+            mesh.scale.set(s,s,s);
+            group.add(mesh);
+            cubes.push({ mesh: mesh, speed: (Math.random()-0.5)*0.02 });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            group.rotation.y += 0.002;
+            group.rotation.x += 0.001;
+            
+            cubes.forEach(c => {
+                c.mesh.rotation.x += c.speed;
+                c.mesh.rotation.y += c.speed;
+            });
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- 2. LOG PARSER & CHAT ---
+        const chatLog = document.getElementById('chat-log');
+        let knownLines = new Set();
+
+        function parseLine(line) {
+            if (knownLines.has(line)) return;
+            knownLines.add(line);
+            // Simple cleanup to prevent unbounded Set growth in long session
+            if (knownLines.size > 1000) {
+                 const it = knownLines.values();
+                 for(let i=0; i<100; i++) knownLines.delete(it.next().value);
+            }
+
+            let type = 'unknown';
+            let content = line;
+            
+            if (line.includes('Turn') || line.includes('Genesis Loop')) type = 'turn';
+            else if (line.includes('Thought')) type = 'thought';
+            else if (line.includes('Tool')) type = 'tool';
+            else return; // Ignore noise
+
+            // Attempt to extract cleaner text
+            // Remove timestamp if present []
+            const cleanText = line.replace(/^\[.*?\]/, '').trim();
+
+            const el = document.createElement('div');
+            el.className = `bubble type-${type}`;
+            
+            const ts = new Date().toLocaleTimeString();
+            el.innerHTML = `<span class="meta-timestamp">${ts}</span>${cleanText}`;
+            
+            chatLog.appendChild(el);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        async function pollLogs() {
+            try {
+                // Fetch log file relative to ui folder
+                const response = await fetch('../genesis.log');
+                if (!response.ok) throw new Error("No Log File");
+                const text = await response.text();
+                const lines = text.split('\n');
+                
+                // Process last 50 lines
+                const recent = lines.slice(-50);
+                recent.forEach(line => {
+                    if(line.trim().length > 0) parseLine(line);
+                });
+                
+                document.getElementById('state-val').innerText = "CONNECTED";
+                document.getElementById('state-val').style.color = "#0f0";
+            } catch (e) {
+                console.warn(e);
+                document.getElementById('state-val').innerText = "OFFLINE";
+                document.getElementById('state-val').style.color = "#f00";
+            }
+        }
+
+        // Poll every 2 seconds
+        setInterval(pollLogs, 2000);
+        pollLogs();
+
+    </script>
+</body>
+</html>

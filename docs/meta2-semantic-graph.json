@@ -1,0 +1,19 @@
+// Auto-extracted Meta² AgentOps conversation semantics
+{
+  "threads_count": 4,
+  "agents": ["OMNI", "Meta-1", "Meta-2", "User"],
+  "key_intents": ["config-update", "runtime-heal", "vector-latch", "syscall-warp"],
+  "symbols": {
+    "MVS": "Meta Viewport Skeleton",
+    "Real Trace": "Causal execution log",
+    "AUPETM": "Vector of divine physics",
+    "ruliad.kernel": "Semantic graph engine"
+  },
+  "rules": [
+    ["ask", "expand", "trace"],
+    ["trace", "encode", "matrix"],
+    ["matrix", "feed", "ask"]
+  ],
+  "delta_state": "Inject into System Matrix layer 0x7f4c3a19",
+  "timestamp": "2024-05-24T06:59:55Z"
+}

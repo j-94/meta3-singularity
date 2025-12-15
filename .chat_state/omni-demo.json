@@ -1,0 +1,108 @@
+[
+  {
+    "role": "user",
+    "content": "hello"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-ccf9fa86-9f0e-4887-86d6-443ac38fd802",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"bits\": {\n    \"A\": 1,\n    \"E\": 0,\n    \"I\": 0,\n    \"M\": 0,\n    \"P\": 1,\n    \"R\": 0,\n    \"T\": 1,\n    \"U\": 0,\n    \"Δ\": 0\n  },\n  \"explanation\": {\n    \"assumptions\": [\n      \"User request is well-formed\",\n      \"System has necessary permissions\"\n    ],\n    \"evidence\": [\n      \"META_OMNI.md system prompt\",\n      \"User message context\"\n    ],\n    \"limits\": [\n      \"Cannot perform side effects\",\n      \"Must respect L2/L3 gates\"\n    ]\n  },\n  \"intent\": {\n    \"constraints\": [\n      \"Follow bits-native protocol\",\n      \"Propose minimal diffs only\"\n    ],\n    \"evidence\": [\n      \"No previous context\"\n    ],\n    \"goal\": \"hello\"\n  },\n  \"patch\": {\n    \"files\": [],\n    \"post_checks\": [\n      \"Validate against schema\",\n      \"Run tests\"\n    ]\n  },\n  \"questions\": []\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-9f9068d8-9a0b-4a01-92fe-3a7f3efb18e2",
+      "meta2_proposal": null
+    }
+  },
+  {
+    "role": "user",
+    "content": "hello"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-76d011f2-92d4-4715-b04e-2c3e0bc930a0",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \"goal\": \"Greet the user.\", \"constraints\": [], \"evidence\": [] },\n  \"bits\": { \"A\":1,\"U\":0,\"P\":0,\"E\":0,\"Δ\":0,\"I\":0,\"R\":0,\"T\":0,\"M\":0 },\n  \"patch\": { \"files\":[], \"post_checks\":[] },\n  \"explanation\": { \"assumptions\":[], \"evidence\":[], \"limits\":[] },\n  \"questions\": []\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-7f6dc619-96ca-4503-8919-fc195f8f17f1",
+      "meta2_proposal": null
+    }
+  }
+]

@@ -1,0 +1,1 @@
+[A] Evidence Gate (U≥τ → verify-first) — If U≥τ, switch to verify-first: simulate, cite, then act.

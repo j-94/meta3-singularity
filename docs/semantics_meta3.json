@@ -1,0 +1,22 @@
+{
+  "repo": "meta-archive-meta3-cluster-intelligence",
+  "extracted_semantics": {
+    "intent": "Immutable, zero-copy cluster for recursive meta-intelligence across forks",
+    "patterns": [
+      "Micro-kernel mutation scaffolds child kernels through pivot-fs mount",
+      "Vector-Augment layer mirrors meta3.intents into P->L fractal viewport",
+      "Stark tracer records writeahead log of kernel reflections to persistent tape"
+    ],
+    "key_files": [
+      "apps/engine/core/mirage.py",
+      "platform/kernel/kernel.py",
+      "trace/stark/stark.py",
+      "vector/augment/augment.py"
+    ],
+    "rules_for_next_fork": [
+      ["P", "PL"],
+      ["L", "P"]
+    ]
+  },
+  "synchronised_matrix": "src/system_matrix_meta3.py"
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset='utf-8'/>
+<script src='https://cdn.jsdelivr.net/npm/vis-network@latest/dist/vis-network.min.js'></script>
+<body style='background:#111;color:#eee'>
+<canvas id='mvs' width='100%' height='100%'></canvas>
+<script>
+fetch('system_matrix.graphml').then(r=>r.text()).then(txt=>{
+  var nodes=[], edges=[];
+  new DOMParser().parseFromString(txt,'text/xml')
+    .querySelectorAll('node').forEach(n=>nodes.push({id:n.id, label:n.id.split('/').pop()}));
+  new DOMParser().parseFromString(txt,'text/xml')
+    .querySelectorAll('edge').forEach(e=>edges.push({from:e.getAttribute('source'),to:e.getAttribute('target')}));
+  new vis.Network(document.body, {nodes, edges}, {physics:{enabled:true}});
+});
+</script>

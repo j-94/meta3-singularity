@@ -1,0 +1,67 @@
+{
+  "origin": "./",
+  "ontology": {
+    "languages": [
+      ["javascript", "91.1%"],
+      ["typescript", "8.3%"],
+      ["shell", "0.5%"],
+      ["markdown", "0.1%"]
+    ],
+    "topics": [
+      "agent_loop",
+      "automated_merge",
+      "devops_backpressure",
+      "guardrails",
+      "recursive_mutations"
+    ]
+  },
+  "semantic_graph": {
+    "root_module": "src",
+    "entrypoints": [
+      "src/index.js",
+      "bin/auto-dev.js",
+      "src/main.ts"
+    ],
+    "core_components": {
+      "AgentLoop": {
+        "file": "src/core/agent-loop.js",
+        "tags": ["omni", "recursive", "kernel_spawn"],
+        "exports": ["startLoop", "forkLoop", "haltLoop"]
+      },
+      "Guardrails": {
+        "file": "src/guardrails/index.js",
+        "tags": ["policy_engine", "eval_fence", "censor"],
+        "exports": ["validateCommit", "isUnsafeCode"]
+      },
+      "MergeService": {
+        "file": "src/git/merge-service.ts",
+        "tags": ["cryptography", "conflict_resolver", "webhook"],
+        "exports": ["attemptMerge", "mergePrompt", "openPR"]
+      }
+    },
+    "micro_services": {
+      "autoFix": "src/utils/auto-fix.js",
+      "lintGate": "src/lint/semantic-gate.js",
+      "changelogs": "src/metadata/changelog-gen.ts"
+    }
+  },
+  "metrics": {
+    "total_files": 86,
+    "total_lines": 5407,
+    "code_complexity": {
+      "cyclomatic_avg": 9.4,
+      "depth_max": 18
+    },
+    "dependencies": {
+      "direct": ["ws@^8", "diff3@^0", "yaml@^2"],
+      "dev": ["husky", "prettier", "eslint"]
+    }
+  },
+  "system_matrix_delta": {
+    "added_entries": ["Guardrails", "MergeService"],
+    "updated_relations": [
+      ["AgentLoop", "SpawnGuard", "Guardrails.validateCommit"],
+      ["MergeService", "FallbackAgent", "AgentLoop.forkLoop"]
+    ]
+  }
+}

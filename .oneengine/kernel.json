@@ -1,0 +1,25 @@
+[
+  {
+    "is_unity_kernel": true,
+    "kernel_name": "Resource-Constrained Cognitive Allocation",
+    "kernel_formula": "- Limited resources must be allocated\n- Decisions are made about what to process\n- Trade-offs between quality and resources\n- Meta-level control over allocation",
+    "evidence": [
+      "The Donkey system uses budget/CPU/memory constraints",
+      "ETL pipelines allocate processing across operations",
+      "Meta-systems decide how to allocate cognitive resources",
+      "'Ship at 10%' is resource allocation under extreme constraints",
+      "Policy engines allocate actions based on rules"
+    ],
+    "counter_examples": [],
+    "_all": "_",
+    "_counts_prereduce_synthesize_unity_pattern": 50
+  },
+  {
+    "core_pattern": "Consistent mapping operation: input document -> transformation -> output document",
+    "implementation": "Based on the invariants, this pattern is consistently applied across various fragments, ensuring that each document input undergoes a transformation process to produce a structured output.",
+    "minimal_interface": "input_document, transformation_function, output_document",
+    "proof_of_irreducibility": "The transformation logic that maps each document into a structured format is seen across all variants. Any omission of this core would result in the inability to transform unstructured data into the required structure, breaking the whole system.",
+    "_all": "_",
+    "_counts_prereduce_extract_irreducible_core": 20
+  }
+]
