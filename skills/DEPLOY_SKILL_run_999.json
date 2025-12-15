@@ -1,0 +1,19 @@
+{
+  "name": "DEPLOY_SKILL",
+  "description": "Standardized capability to Deploy Kubernetes Cluster on AWS with Terraform",
+  "trigger_phrases": [
+    "Deploy Kubernetes Cluster on AWS with Terraform",
+    "Deploy Kubernetes Cluster on AWS with Terraform",
+    "How to Deploy Kubernetes Cluster on AWS with Terraform"
+  ],
+  "ops": [
+    {
+      "op": "print",
+      "msg": "Executing learned skill for Deploy Kubernetes Cluster on AWS with Terraform"
+    }
+  ],
+  "provenance": {
+    "run_id": "run_999",
+    "accuracy": 1.0
+  }
+}

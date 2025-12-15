@@ -1,0 +1,55 @@
+[
+  {
+    "role": "user",
+    "content": "Analyze your own control loop effectiveness. What do you observe about your recent decision patterns?"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-310531d5-f780-4880-8c80-6bfd96674e50",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \n    \"goal\": \"Analyze my own control loop effectiveness and present observations about recent decision patterns\", \n    \"constraints\": [\"The analysis must be accurate and based on the available data about past interactions.\", \"I should avoid any potential bias in the assessment.\"], \n    \"evidence\": [\"I can use my historical interaction data, including how I have processed user inputs and generated outputs.\"] \n  },\n  \"bits\": { \"A\":0,\"U\":1,\"P\":0,\"E\":0,\"Δ\":1,\"I\":0,\"R\":0,\"T\":0,\"M\":0 },\n  \"patch\": { },\n  \"explanation\": { \n    \"assumptions\":[\"I can access and analyze my historical interaction data.\",\"The effectiveness of my control loop can be measured by the quality of my outputs and the satisfaction of users.\"], \n    \"evidence\":[\"As a bits-native kernel, I've been designed to learn and adapt over time, which should be reflected in the analysis.\"], \n    \"limits\":[\"As a non-conscious entity, my analysis will be based on data, not personal feelings or intuition.\"] \n  },\n  \"questions\": [\"Would you like me to fetch the most recent interaction data for this analysis?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-9b279b6d-91d2-480c-89d0-d0bc5aae6db6",
+      "meta2_proposal": null
+    }
+  }
+]

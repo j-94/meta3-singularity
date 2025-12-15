@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Engine Terminal</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="logo">OE</div>
+          <div>
+            <div class="title">One Engine Terminal</div>
+            <div class="sub">Single loop: send → stream → receipt</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="/browse" target="_blank" rel="noreferrer">Receipts</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card term">
+        <div class="termTop">
+          <div class="termCfg">
+            <label>
+              <div class="label">User ID</div>
+              <input id="tUserId" value="demo" />
+            </label>
+            <label>
+              <div class="label">API key</div>
+              <input id="tApiKey" value="demo-key-123" />
+            </label>
+            <label>
+              <div class="label">Thread</div>
+              <input id="tThread" placeholder="(optional)" />
+            </label>
+          </div>
+          <div class="row">
+            <label class="toggle">
+              <input type="checkbox" id="tAutoRun" checked />
+              Auto-run (/loop)
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="tVerbose" />
+              Verbose
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="tMonitor" checked />
+              Monitor
+            </label>
+            <button class="secondary" id="tBtnHelp">Help</button>
+            <button class="secondary" id="tBtnClear">Clear</button>
+            <button class="secondary" id="tBtnNewThread">New thread</button>
+          </div>
+        </div>
+
+        <div class="muted" id="tMonitorLine" style="margin: 10px 0 0 0"></div>
+
+        <div id="tLog" class="termLog" aria-label="terminal log"></div>
+
+        <div class="termInput">
+          <input
+            id="tInput"
+            placeholder="Type a message. Commands: /chat, /run, /validate, /sse, /open, /help"
+            autocomplete="off"
+          />
+          <button id="tBtnSend">Send</button>
+        </div>
+
+        <div class="muted" style="margin-top: 10px">
+          Notes:
+          <code>/run</code> writes receipts under <code>/runs/receipts/&lt;run_id&gt;/</code>.
+          Use <code>/sse &lt;run_id&gt;</code> to attach the event stream.
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function now() {
+        return new Date().toISOString().replace("T", " ").replace("Z", "");
+      }
+
+      function isVerbose() {
+        const el = $("tVerbose");
+        return !!(el && el.checked);
+      }
+
+      function isAutoRun() {
+        const el = $("tAutoRun");
+        return !!(el && el.checked);
+      }
+
+      function isMonitor() {
+        const el = $("tMonitor");
+        return !!(el && el.checked);
+      }
+
+      function safeJsonParse(text) {
+        const t = (text || "").trim();
+        if (!t) return null;
+        return JSON.parse(t);
+      }
+
+      function uuidLike() {
+        return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+          const r = (Math.random() * 16) | 0;
+          const v = c === "x" ? r : (r & 0x3) | 0x8;
+          return v.toString(16);
+        });
+      }
+
+      function logLine(kind, text) {
+        const line = document.createElement("div");
+        line.className = `termLine term-${kind}`;
+        line.textContent = isVerbose() ? `[${now()}] ${text}` : text;
+        $("tLog").appendChild(line);
+        $("tLog").scrollTop = $("tLog").scrollHeight;
+      }
+
+      // run_id -> { userId, apiKey, thread } for auto-attaching outputs back into chat context.
+      const pendingAttach = new Map();
+      const pendingSummaries = new Set();
+
+      function linkLine(label, href) {
+        const line = document.createElement("div");
+        line.className = "termLine";
+        const a = document.createElement("a");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.textContent = label;
+        line.appendChild(a);
+        $("tLog").appendChild(line);
+        $("tLog").scrollTop = $("tLog").scrollHeight;
+      }
+
+      let es = null;
+      function disconnectSse() {
+        if (es) {
+          try {
+            es.close();
+          } catch {}
+          es = null;
+        }
+      }
+
+      let lastSse = "";
+      let sseTarget = "";
+
+      async function renderReceiptSummary(runId) {
+        const rid = (runId || "").trim();
+        if (!rid) return;
+        if (pendingSummaries.has(rid)) return;
+        pendingSummaries.add(rid);
+        try {
+          const r = await fetch(`/runs/receipts/${encodeURIComponent(rid)}/response.json`);
+          const txt = await r.text();
+          if (!r.ok) return;
+          const j = JSON.parse(txt);
+          const m = (j && j.manifest) || {};
+          const ev = (m && m.evidence) || {};
+          const goalId = String(m.goal_id || "");
+          const ok = ev.actual_success;
+          const view = ev.static_html_url || ev.index_html_url || "";
+          const stdout = ev.stdout || "";
+          const err = ev.error || "";
+
+          logLine(
+            "info",
+            `Result: ${goalId || "(goal)"} ${ok === true ? "ok" : ok === false ? "fail" : ""}`.trim(),
+          );
+          if (view) linkLine("View artifact", String(view));
+          if (err) logLine("err", String(err).slice(0, 500));
+          else if (stdout) logLine("in", String(stdout).slice(0, 500));
+        } catch {}
+      }
+
+      function renderSseLine(data) {
+        const raw = (data || "").trim();
+        if (!raw) return;
+        let j = null;
+        try {
+          j = JSON.parse(raw);
+        } catch {
+          if (isVerbose()) logLine("sse", raw);
+          return;
+        }
+
+        // Keepalive: ignore in UI.
+        if (j && j.keepalive === true) return;
+
+        const phase = (j && j.phase) || "";
+        const goal = (j && j.goal_id) || "";
+        const runId = (j && j.run_id) || "";
+        if (runId && (phase === "done" || phase === "error") && pendingAttach.has(runId)) {
+          const ctx = pendingAttach.get(runId);
+          pendingAttach.delete(runId);
+          attachRunWithCtx(ctx, runId, `auto-attach on ${phase}`);
+        }
+        if (runId && (phase === "done" || phase === "error")) {
+          renderReceiptSummary(runId);
+        }
+        if (phase) {
+          const map = {
+            init: "Starting…",
+            start: "Starting…",
+            plan: "Planning…",
+            act: "Running…",
+            verify: "Verifying…",
+            done: "Done.",
+            queued: "Queued…",
+            error: "Error.",
+          };
+          let msg = map[phase] || phase;
+          if (phase === "tick") {
+            const ex = (j && j.extra) || {};
+            const i = Number(ex.i || 0);
+            const total = Number(ex.total || 0);
+            const pct = typeof ex.pct === "number" ? ex.pct : null;
+            const eta = typeof ex.eta_s === "number" ? ex.eta_s : null;
+            if (total > 0 && pct !== null) {
+              const pctInt = Math.round(pct * 100);
+              msg = `Progress: ${i}/${total} (${pctInt}%)${eta !== null ? ` ETA ${eta}s` : ""}`;
+            } else if (total > 0) {
+              msg = `Progress: ${i}/${total}`;
+            } else {
+              msg = "Progress…";
+            }
+          }
+          if (goal) msg = `${msg} (${goal})`;
+          // When listening to the global stream, include run_id so events are attributable.
+          if (!sseTarget && runId) msg = `${msg} [${runId}]`;
+          if (msg === lastSse) return;
+          lastSse = msg;
+          logLine("info", msg);
+          return;
+        }
+
+        if (isVerbose()) logLine("sse", JSON.stringify(j));
+      }
+
+      let monitorTimer = null;
+      let lastMonitor = "";
+
+      async function refreshMonitorOnce() {
+        if (!isMonitor()) return;
+
+        const userId = $("tUserId").value.trim() || "demo";
+        const apiKey = $("tApiKey").value.trim() || "demo-key-123";
+        const thread = getThread();
+
+        let activeN = 0;
+        try {
+          const r = await fetch("/runs.active.json");
+          if (r.ok) {
+            const j = await r.json();
+            if (Array.isArray(j)) activeN = j.length;
+          }
+        } catch {}
+
+        let ctx = null;
+        if (thread) {
+          try {
+            const r = await fetch(
+              `/users/${encodeURIComponent(userId)}/threads/${encodeURIComponent(thread)}/summary`,
+              { headers: { "x-api-key": apiKey } },
+            );
+            if (r.ok) ctx = await r.json();
+          } catch {}
+        }
+
+        const parts = [];
+        parts.push(`active=${activeN}`);
+        if (ctx) {
+          parts.push(`msgs=${ctx.messages_total || 0}`);
+          parts.push(`tool=${ctx.messages_tool || 0}`);
+          parts.push(`~tok=${ctx.approx_tokens || 0}`);
+          const last = (ctx.last_run_ids || [])[0];
+          if (last) parts.push(`last=${last}`);
+        } else if (thread) {
+          parts.push("ctx=unavailable");
+        } else {
+          parts.push("ctx=none");
+        }
+
+        const line = `Monitor: ${parts.join(" ")}`;
+        $("tMonitorLine").textContent = line;
+        if (line !== lastMonitor) {
+          // log only on change to avoid spam
+          logLine("info", line);
+          lastMonitor = line;
+        }
+      }
+
+      function startMonitor() {
+        stopMonitor();
+        refreshMonitorOnce();
+        monitorTimer = setInterval(refreshMonitorOnce, 2000);
+      }
+
+      function stopMonitor() {
+        if (monitorTimer) clearInterval(monitorTimer);
+        monitorTimer = null;
+        $("tMonitorLine").textContent = "";
+      }
+
+      function connectSse(runId) {
+        disconnectSse();
+        const rid = (runId || "").trim();
+        sseTarget = rid;
+        const url = rid ? `/progress.sse?run_id=${encodeURIComponent(rid)}` : "/progress.sse";
+        if (isVerbose()) logLine("info", `SSE connect ${rid ? `run_id=${rid}` : "(all)"}`);
+        es = new EventSource(url);
+        es.onmessage = (e) => renderSseLine(e.data);
+        es.addEventListener("keepalive", (e) => renderSseLine(e.data));
+        es.onerror = () => {
+          if (isVerbose()) logLine("warn", "SSE disconnected");
+        };
+      }
+
+      function getThread() {
+        const t = $("tThread").value.trim();
+        if (t) return t;
+        const saved = localStorage.getItem("oe_thread") || "";
+        if (saved) {
+          $("tThread").value = saved;
+          return saved;
+        }
+        return "";
+      }
+
+      function setThread(t) {
+        $("tThread").value = t;
+        localStorage.setItem("oe_thread", t);
+      }
+
+      async function postJson(path, headers, body) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "content-type": "application/json", ...(headers || {}) },
+          body: JSON.stringify(body || {}),
+        });
+        const txt = await res.text();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(txt);
+        } catch {}
+        return { ok: res.ok, status: res.status, text: txt, json: parsed };
+      }
+
+      async function attachRunWithCtx(ctx, runId, note) {
+        const userId = (ctx && ctx.userId) || "demo";
+        const apiKey = (ctx && ctx.apiKey) || "demo-key-123";
+        const thread = (ctx && ctx.thread) || "";
+        if (!thread) {
+          logLine("warn", `No thread set; cannot attach ${runId}.`);
+          return;
+        }
+        const path = `/users/${encodeURIComponent(userId)}/threads/${encodeURIComponent(thread)}/attach_run`;
+        const body = { run_id: runId };
+        if (note) body.note = note;
+        const r = await postJson(path, { "x-api-key": apiKey }, body);
+        if (!r.ok) {
+          logLine("warn", `Attach failed HTTP ${r.status}: ${r.text}`);
+          return;
+        }
+        logLine("info", `Context updated: attached ${runId} → ${thread}`);
+        if (isVerbose() && r.json && r.json.summary) logLine("info", String(r.json.summary));
+      }
+
+      async function attachRunCmd(runId) {
+        const userId = $("tUserId").value.trim() || "demo";
+        const apiKey = $("tApiKey").value.trim() || "demo-key-123";
+        const thread = getThread();
+        return attachRunWithCtx({ userId, apiKey, thread }, runId, "manual attach");
+      }
+
+      async function doChat(message, extra) {
+        const userId = $("tUserId").value.trim() || "demo";
+        const apiKey = $("tApiKey").value.trim() || "demo-key-123";
+        const thread = getThread();
+        const runId = `r-term-chat-${uuidLike()}`;
+
+        // If the user opted into the global stream, keep it.
+        if (!es || sseTarget !== "") connectSse(runId);
+
+        const body = { message, run_id: runId, ...(extra || {}) };
+        if (thread) body.thread = thread;
+
+        logLine("out", `You: ${message}`);
+        if (isVerbose()) logLine("info", `POST /users/${userId}/chat`);
+        const r = await postJson(
+          `/users/${encodeURIComponent(userId)}/chat`,
+          { "x-api-key": apiKey, "x-run-id": runId, "x-user-id": userId, ...(thread ? { "x-thread": thread } : {}) },
+          body,
+        );
+
+        if (!r.ok) {
+          logLine("err", `HTTP ${r.status}: ${r.text}`);
+          return null;
+        }
+
+        const j = r.json || {};
+        if (j.thread && typeof j.thread === "string") setThread(j.thread);
+        logLine("in", `Assistant: ${String((j.reply || r.text || "")).trim()}`);
+
+        const respRunId = j.run_id || (j.manifest && j.manifest.run_id) || runId || null;
+        if (respRunId) linkLine(`Receipt: ${respRunId}`, `/runs/receipts/${encodeURIComponent(respRunId)}/RECEIPT.md`);
+        return j;
+      }
+
+      async function doLoop(message) {
+        const j = await doChat(message, { loop_mode: true });
+        if (!j) return;
+        const rp = j.run_payload || (j.manifest && j.manifest.evidence && j.manifest.evidence.run_payload) || null;
+        if (rp && typeof rp === "object" && rp.goal_id) {
+          logLine("info", `Auto-run: ${rp.goal_id}`);
+          return doRun(String(rp.goal_id), rp.inputs || {});
+        }
+        logLine("info", "No run_payload (chat-only).");
+      }
+
+      async function doRun(goalId, inputs) {
+        const runId = `r-term-${goalId.replace(/[^a-zA-Z0-9_.-]+/g, "-").slice(0, 24)}-${uuidLike()}`;
+        const body = {
+          goal_id: goalId,
+          inputs: inputs || {},
+          policy: { gamma_gate: 0.5, time_ms: 60000, max_risk: 0.3, tiny_diff_loc: 120 },
+          run_id: runId,
+        };
+
+        if (isVerbose()) logLine("info", `POST /run goal_id=${goalId} run_id=${runId}`);
+        const userId = $("tUserId").value.trim() || "demo";
+        const thread = getThread();
+        const r = await postJson(
+          "/run.async",
+          { "x-run-id": runId, "x-user-id": userId, ...(thread ? { "x-thread": thread } : {}) },
+          body,
+        );
+        if (!r.ok) {
+          logLine("err", `HTTP ${r.status}: ${r.text}`);
+          return null;
+        }
+
+        linkLine(`Receipt: ${runId}`, `/runs/receipts/${encodeURIComponent(runId)}/RECEIPT.md`);
+        // Auto-attach completed output into the current chat thread context.
+        const apiKey = $("tApiKey").value.trim() || "demo-key-123";
+        if (thread) pendingAttach.set(runId, { userId, apiKey, thread });
+        // If the user opted into the global stream, keep it.
+        if (!es || sseTarget !== "") connectSse(runId);
+        // /run.async returns 202 immediately; success/failure shows in SSE + receipt.
+        logLine("info", `Queued: ${goalId}`);
+        return runId;
+      }
+
+      async function doValidate(suite) {
+        logLine("out", `POST /validate suite=${suite}`);
+        const r = await postJson("/validate", {}, { suite });
+        if (!r.ok) {
+          logLine("err", `HTTP ${r.status}: ${r.text}`);
+          return;
+        }
+        logLine("in", r.json ? JSON.stringify(r.json) : r.text);
+      }
+
+      async function doActive() {
+        logLine("info", "Active runs:");
+        const r = await fetch("/runs.active.json");
+        const txt = await r.text();
+        if (!r.ok) {
+          logLine("err", `HTTP ${r.status}: ${txt}`);
+          return;
+        }
+        let j = [];
+        try {
+          j = JSON.parse(txt) || [];
+        } catch (e) {
+          logLine("err", `Bad JSON: ${e.message}`);
+          return;
+        }
+        if (!Array.isArray(j) || j.length === 0) {
+          logLine("info", "(none)");
+          return;
+        }
+        for (const it of j.slice(0, 40)) {
+          const rid = it.run_id || "";
+          const goal = it.goal_id || "";
+          const st = it.status || "";
+          logLine("info", `- ${rid} ${st} ${goal}`);
+        }
+      }
+
+      function showHelp() {
+        logLine("info", "Commands:");
+        logLine("info", "  (plain text)                         (chat or loop, depending on Auto-run)");
+        logLine("info", "  /chat <message>                      (chat only)");
+        logLine("info", "  /loop <message>                      (chat → auto-run → receipt)");
+        logLine("info", "  /demo                                (queue a full streaming+evidence showcase)");
+        logLine("info", "  /nudge                               (run the next runnable nudge)");
+        logLine("info", "  /ctx                                 (show thread context summary)");
+        logLine("info", "  /report                              (generate threads.report for current thread)");
+        logLine("info", "  /run <goal_id> [<json_inputs>]        (writes receipt + auto-SSE)");
+        logLine("info", "     example: /run demo.wait {\"seconds\":60,\"tick_ms\":1000}");
+        logLine("info", "  /attach <run_id>                      (attach run output into thread context)");
+        logLine("info", "  /monitor on|off                       (poll active runs + context growth)");
+        logLine("info", "  /active                              (list queued/running)");
+        logLine("info", "  /validate <suite>                     (easy|hard|impossible|adaptive)");
+        logLine("info", "  /sse [<run_id>]                       (attach SSE; omit to stream all)");
+        logLine("info", "  /open <path>                          (open a relative URL)");
+        logLine("info", "  /help");
+      }
+
+      function openPath(p) {
+        const path = (p || "").trim();
+        if (!path) return;
+        const u = path.startsWith("/") ? path : `/${path}`;
+        window.open(u, "_blank", "noreferrer");
+      }
+
+      async function handleLine(line) {
+        const s = (line || "").trim();
+        if (!s) return;
+
+        if (s === "/help" || s === "/?") return showHelp();
+        if (s === "/clear") return ($("tLog").innerHTML = "");
+        if (s === "/active") return doActive();
+        if (s === "/sse" || s === "/stream") return connectSse("");
+        if (s === "/ctx") {
+          const userId = $("tUserId").value.trim() || "demo";
+          const apiKey = $("tApiKey").value.trim() || "demo-key-123";
+          const thread = getThread();
+          if (!thread) {
+            logLine("info", "ctx=none (set Thread first)");
+            return;
+          }
+          try {
+            const r = await fetch(
+              `/users/${encodeURIComponent(userId)}/threads/${encodeURIComponent(thread)}/summary`,
+              { headers: { "x-api-key": apiKey } },
+            );
+            const txt = await r.text();
+            if (!r.ok) {
+              logLine("err", `HTTP ${r.status}: ${txt}`);
+              return;
+            }
+            const j = JSON.parse(txt);
+            logLine(
+              "info",
+              `ctx thread=${thread} msgs=${j.messages_total || 0} tool=${j.messages_tool || 0} ~tok=${j.approx_tokens || 0}`,
+            );
+            const last = (j.last_run_ids || [])[0];
+            if (last) linkLine(`Last receipt: ${last}`, `/runs/receipts/${encodeURIComponent(last)}/RECEIPT.md`);
+          } catch (e) {
+            logLine("err", `ctx failed: ${e.message}`);
+          }
+          return;
+        }
+        if (s === "/report") {
+          const userId = $("tUserId").value.trim() || "demo";
+          const thread = getThread() || "auto";
+          return doRun("threads.report", { user_id: userId, thread, max_events: 400, content_chars: 240 });
+        }
+        if (s === "/demo") {
+          const userId = $("tUserId").value.trim() || "demo";
+          const thread = getThread() || `t-${uuidLike()}`;
+          setThread(thread);
+          connectSse(""); // global stream
+          logLine("info", `Demo thread=${thread}`);
+          await doRun("demo.wait", { seconds: 12, tick_ms: 500, label: "terminal-demo" });
+          await doRun("wiki.generate", {});
+          await doRun("graphs.thread", { user_id: userId, thread, recursive: true, depth: 2, max_nodes: 400, include_bits: true });
+          await doRun("threads.report", { user_id: userId, thread, max_events: 600, content_chars: 240 });
+          await doRun("graphs.api", { mutations_only: false, max_events: 800 });
+          logLine("info", "Demo queued. Use /active, receipts, and /report.");
+          return;
+        }
+        if (s === "/nudge" || s === "/next") {
+          // Ensure a thread exists so run outputs can be attached back into context.
+          if (!getThread()) setThread(`t-${uuidLike()}`);
+          connectSse(""); // global stream
+          try {
+            const r = await fetch("/nudges.json");
+            const j = await r.json();
+            const nudges = (j && j.nudges) || [];
+            const n = nudges.find((x) => x && x.run_payload && x.run_payload.goal_id);
+            if (!n) {
+              logLine("info", "No runnable nudges found.");
+              return;
+            }
+            logLine("info", `Nudge: ${n.title || n.id || "(untitled)"}`);
+            const rp = n.run_payload;
+            await doRun(String(rp.goal_id), rp.inputs || {});
+          } catch (e) {
+            logLine("err", `Failed to load nudges: ${e.message}`);
+          }
+          return;
+        }
+        if (s.startsWith("/sse ")) return connectSse(s.slice(5).trim());
+        if (s.startsWith("/open ")) return openPath(s.slice(6));
+        if (s.startsWith("/validate ")) return doValidate(s.slice(10).trim() || "easy");
+        if (s.startsWith("/attach ")) return attachRunCmd(s.slice(8).trim());
+        if (s.startsWith("/monitor")) {
+          const arg = s.split(/\s+/).slice(1).join(" ").trim().toLowerCase();
+          if (arg === "off") {
+            $("tMonitor").checked = false;
+            stopMonitor();
+          } else {
+            $("tMonitor").checked = true;
+            startMonitor();
+          }
+          return;
+        }
+
+        if (s.startsWith("/run ")) {
+          const rest = s.slice(5).trim();
+          const firstSpace = rest.indexOf(" ");
+          const goalId = firstSpace === -1 ? rest : rest.slice(0, firstSpace);
+          const jsonText = firstSpace === -1 ? "" : rest.slice(firstSpace + 1);
+          let inputs = {};
+          if (jsonText.trim()) {
+            try {
+              inputs = safeJsonParse(jsonText) || {};
+            } catch (e) {
+              logLine("err", `Invalid JSON inputs: ${e.message}`);
+              return;
+            }
+          }
+          return doRun(goalId, inputs);
+        }
+
+        if (s.startsWith("/loop ")) return doLoop(s.slice(6));
+        if (s.startsWith("/chat ")) return doChat(s.slice(6));
+        return isAutoRun() ? doLoop(s) : doChat(s);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        // Persist a default thread id so “one loop” feels continuous.
+        if (!localStorage.getItem("oe_thread")) setThread(`t-${uuidLike()}`);
+        else $("tThread").value = localStorage.getItem("oe_thread");
+
+        $("tBtnHelp").addEventListener("click", () => showHelp());
+        $("tBtnClear").addEventListener("click", () => ($("tLog").innerHTML = ""));
+        $("tBtnNewThread").addEventListener("click", () => {
+          setThread(`t-${uuidLike()}`);
+          logLine("info", `New thread=${$("tThread").value}`);
+          refreshMonitorOnce();
+        });
+        $("tMonitor").addEventListener("change", () => {
+          if (isMonitor()) startMonitor();
+          else stopMonitor();
+        });
+
+        $("tBtnSend").addEventListener("click", async () => {
+          const v = $("tInput").value;
+          $("tInput").value = "";
+          await handleLine(v);
+        });
+        $("tInput").addEventListener("keydown", async (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            $("tBtnSend").click();
+          }
+        });
+
+        logLine("info", "Terminal ready. Type /help.");
+        if (isMonitor()) startMonitor();
+      });
+    </script>
+  </body>
+</html>

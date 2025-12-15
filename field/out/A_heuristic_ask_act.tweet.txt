@@ -1,0 +1,1 @@
+[A] Ask–Act Gate (A=1 ∧ P=1 ∧ Δ=0) — Only act when aligned and approved with no drift: A=1 ∧ P=1 ∧ Δ=0.

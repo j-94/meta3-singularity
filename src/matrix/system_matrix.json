@@ -1,0 +1,18 @@
+{
+  "coding_agent_template": {
+    "semantics": {
+      "agent_type": "linear_chain",
+      "template_engine": "jinja2",
+      "communication_pattern": "message_based"
+    },
+    "causal_dependencies": [
+      "templates/*.j2",
+      "agents/*.py",
+      "commands/*.py"
+    ],
+    "update_matrix": {
+      "triggers": ["template_change", "agent_registration"],
+      "propagation": "automatic"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+name: Docs Preview
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Generate OpenAPI JSON by running server
+        run: |
+          mkdir -p docs/api
+          ( RUST_LOG=warn cargo run --bin one-engine & echo $! > server.pid )
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/health && break || sleep 1
+          done
+          curl -fsS http://127.0.0.1:8080/api-docs/openapi.json > docs/api/openapi.json
+          kill $(cat server.pid) || true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Job Summary (Docs links)
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          {
+            echo "## Docs Preview";
+            echo;
+            echo "- Language page: ${PAGE_URL}";
+            echo "- API (Redoc): ${PAGE_URL}api/";
+            echo "- OpenAPI JSON: ${PAGE_URL}api/openapi.json";
+            echo;
+            echo "### Local dev";
+            echo "- Start: \`./scripts/dev_up.sh\` then open http://127.0.0.1:8080/docs";
+            echo "- Swagger UI: http://127.0.0.1:8080/swagger-ui";
+          } >> "$GITHUB_STEP_SUMMARY"

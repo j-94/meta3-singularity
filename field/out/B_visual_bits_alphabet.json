@@ -1,0 +1,14 @@
+{
+  "slug": "B_visual_bits_alphabet",
+  "lane": "B",
+  "title": "Bits Alphabet Cheat Sheet (A,U,P,E,Δ,I,R,T,M)",
+  "tags": [
+    "diagram",
+    "bits",
+    "quickref"
+  ],
+  "tweet": "[B] Bits Alphabet Cheat Sheet (A,U,P,E,Δ,I,R,T,M) — The tiny alphabet of metacognition and control.",
+  "cta": "Paste into READMEs; use as a legend in diagrams.",
+  "source": "schemas/TRACE.schema.json",
+  "path": "field/B_visual_bits_alphabet.md"
+}

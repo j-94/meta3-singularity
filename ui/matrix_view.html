@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+<style>*{background:#000;color:#0ff;font-family:mono}</style>
+</head>
+<body>
+<svg width='100%' height='100%'></svg>
+<script>
+const data = {"identity_vectors":[{"role":"coc"}],"entropy_map":{"memories.json":{"h":0.91}}};
+const svg = document.querySelector('svg');
+let nodes = []; let links = [];
+data.identity_vectors.forEach((v,i)=>nodes.push({id:i,label:v.role,r:9}));
+Object.entries(data.entropy_map).forEach(([k,v],i)=>nodes.push({id:i+10,label:k,r:v.h*20}));
+const g = () => `<circle cx=${Math.random()*800} cy=${Math.random()*600} r=${n.r} fill='#0ff'><title>${n.label}</title></circle>`;
+nodes.forEach(n=>svg.insertAdjacentHTML('beforeend',g()));
+</script>
+</body>
+</html>

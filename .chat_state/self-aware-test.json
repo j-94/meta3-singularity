@@ -1,0 +1,55 @@
+[
+  {
+    "role": "user",
+    "content": "What is your current control effectiveness and trust trend? Can you see your own performance metrics?"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-7ce80835-fe36-47e3-bd24-3c9243196758",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \"goal\": \"report on my current control effectiveness and trust trend\", \"constraints\": [], \"evidence\": [\"As a language model, I don't have direct access to real-time performance metrics or evaluation data.\"] },\n  \"bits\": { \"A\":0,\"U\":0,\"P\":0,\"E\":1,\"Δ\":1,\"I\":0,\"R\":0,\"T\":0,\"M\":0 },\n  \"patch\": {},\n  \"explanation\": { \"assumptions\":[\"I can access my performance metrics and trust trend.\", \"These metrics are up-to-date.\"], \"evidence\":[\"\"], \"limits\":[\"I don't have the ability to access real-time data or system metrics directly.\"] },\n  \"questions\": [\"Would you like me to provide general information on how AI performance can be measured and trust trends monitored?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-2adb71e8-8ecc-4e55-99d3-37ca0dc89928",
+      "meta2_proposal": null
+    }
+  }
+]

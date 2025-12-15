@@ -1,0 +1,1 @@
+[C] Verify-First Prompt Rubric (U≥τ) — When uncertainty is high, switch to verify-first: dry-run + refs before acting.

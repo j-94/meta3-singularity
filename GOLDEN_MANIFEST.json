@@ -1,0 +1,67 @@
+{
+    "project": "Meta3 Omni Engine (Refined)",
+    "version": "1.0.0",
+    "archetype": "Rust-First Agentic Kernel",
+    "assets": {
+        "core_kernel": [
+            {
+                "path": "src/main.rs",
+                "desc": "Entry point and server instantiation"
+            },
+            {
+                "path": "src/nstar.rs",
+                "desc": "Universal Actuator and Policy Enforcer"
+            },
+            {
+                "path": "src/api.rs",
+                "desc": "Context Resolution and API Schema"
+            },
+            {
+                "path": "src/lib.rs",
+                "desc": "Library root"
+            },
+            {
+                "path": "src/research.rs",
+                "desc": "Research Agent Implementation"
+            },
+            {
+                "path": "src/engine/router.rs",
+                "desc": "LLM Router and Intent Parser"
+            }
+        ],
+        "configuration": [
+            {
+                "path": "hyper_graph.yaml",
+                "desc": "Meta5/6 State Transition Map"
+            },
+            {
+                "path": "Cargo.toml",
+                "desc": "Rust Dependencies"
+            },
+            {
+                "path": "start_engine.sh",
+                "desc": "Service Startup Script"
+            }
+        ],
+        "memory_trace": [
+            {
+                "path": "trace/receipts.jsonl",
+                "desc": "Historical Run Receipts (Knowledge Base)"
+            }
+        ],
+        "documentation": [
+            {
+                "path": "docs/SERVICE_ARCHITECTURE.md",
+                "desc": "System blueprint"
+            }
+        ]
+    },
+    "exclude_patterns": [
+        "meta6_hyper.py",
+        "mock_meta6.py",
+        "**/*.log",
+        "tmp/",
+        ".DS_Store"
+    ],
+    "migration_strategy": "Copy 'core_kernel' and 'configuration' to new root. Re-index 'memory_trace' to warm up the graph."
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><style>body{margin:0;background:#000;color:#0f0;font-family:mono}</style></head>
+<body>
+<div id="lattice"><svg width="100%" height="100%"></svg></div>
+<script src="https://unpkg.com/d3@7"></script>
+<script>
+d3.json('ruliad/torch.semantics.json').then(sem=>{
+  const svg = d3.select("svg");
+  const g = svg.append("g");
+  const nodes = sem.map((s,i)=>({id:s.name,x:i**2,y:i,lib:s.lib}));
+  const links = sem.flatMap(s=>s.refs.map(r=>({source:s.name,target:r})));
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d=>d.id))
+    .force("charge", d3.forceManyBody().strength(-10));
+  g.selectAll("line").data(links).enter().append("line")
+    .attr("stroke","#0f0").attr("x1",d=>d.source.x).attr("y1",d=>d.source.y)
+    .attr("x2",d=>d.target.x).attr("y2",d=>d.target.y);
+  g.selectAll("circle").data(nodes).enter().append("circle")
+    .attr("r",3).attr("cx",d=>d.x).attr("cy",d=>d.y)
+    .attr("fill", d=> d.lib=='numpy'?'#f00':'#0ff');
+});
+</script>
+</body></html>

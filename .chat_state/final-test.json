@@ -1,0 +1,55 @@
+[
+  {
+    "role": "user",
+    "content": "Rate your current meta-cybernetic capabilities using the rubric we discussed. What's your control effectiveness and adaptation success?"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-6b92a765-26e0-443f-b854-3f287f054ff3",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \n    \"goal\": \"Rate my current meta-cybernetic capabilities using our rubric discussing control effectiveness and adaptation success.\", \n    \"constraints\": [\"I must use the rubric we discussed previously.\"], \n    \"evidence\": [\"I am a machine learning model and can evaluate my performance based on structured metrics.\"] \n  },\n  \"bits\": { \"A\":0, \"U\":1, \"P\":0, \"E\":1, \"Δ\":1, \"I\":0, \"R\":0, \"T\":0, \"M\":0 },\n  \"patch\": { },\n  \"explanation\": { \n    \"assumptions\":[\"The rubric we discussed involves control effectiveness and adaptation success.\", \"Performance metrics are available.\"], \n    \"evidence\":[\"As an AI, I can analyze my performance metrics.\"], \n    \"limits\":[\"I can only rate my performance based on available metrics.\"] \n  },\n  \"questions\": [\"Could you please clarify the specific metrics and their scales that I should use from the rubric we discussed?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-32897f33-edff-4a80-a8e9-b1b84ce6b6de",
+      "meta2_proposal": null
+    }
+  }
+]

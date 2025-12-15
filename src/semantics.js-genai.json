@@ -1,0 +1,25 @@
+{
+  "system_kind": "sdk.ts.vertex_gemini",
+  "verbs": [
+    "generateContent",
+    "embedContent",
+    "countTokens",
+    "uploadFile",
+    "createCachedContent"
+  ],
+  "actors": {
+    "VertexAI": "Google's managed infra endpoint",
+    "Gemini": "Multimodal model family",
+    "Developer": "TS/JS consumer"
+  },
+  "flow": "Developer → SDK → REST ↔ Vertex/Gemini Endpoint",
+  "type_cores": [
+    "GenerateContentRequest/Response",
+    "Content (parts:text|image|audio|video)",
+    "SafetySettings[]",
+    "ToolCall[]",
+    "GenerationConfig"
+  ],
+  "auth_tar": "OAuth2|ADC|API Key ⇒ baseUrl=https://*.googleapis.com/v1",
+  "recursion_rule": [["Request","Response"],["Request.stream","Response.stream"]]
+}

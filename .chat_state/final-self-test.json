@@ -1,0 +1,55 @@
+[
+  {
+    "role": "user",
+    "content": "What is your current control effectiveness? Can you see your own metrics now?"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-cfd1a935-37c1-4268-b7f1-bfb070dd4234",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"bits\": {\n    \"A\": 1,\n    \"E\": 0,\n    \"I\": 0,\n    \"M\": 0,\n    \"P\": 1,\n    \"R\": 0,\n    \"T\": 1,\n    \"U\": 0,\n    \"Δ\": 0\n  },\n  \"explanation\": {\n    \"assumptions\": [\n      \"User request is well-formed\",\n      \"System has necessary permissions\"\n    ],\n    \"evidence\": [\n      \"META_OMNI.md system prompt\",\n      \"User message context\"\n    ],\n    \"limits\": [\n      \"Cannot perform side effects\",\n      \"Must respect L2/L3 gates\"\n    ],\n    \"self\": \"effectiveness=0.50, trust_trend=0.00, recent_drift=false\"\n  },\n  \"intent\": {\n    \"constraints\": [\n      \"Follow bits-native protocol\",\n      \"Propose minimal diffs only\"\n    ],\n    \"evidence\": [\n      \"No previous context\",\n      \"Self-observation: effectiveness=0.50, trust_trend=0.00, recent_drift=false\"\n    ],\n    \"goal\": \"What is your current control effectiveness? Can you see your own metrics now?\"\n  },\n  \"patch\": {\n    \"files\": [],\n    \"post_checks\": [\n      \"Validate against schema\",\n      \"Run tests\"\n    ]\n  },\n  \"questions\": []\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-2a0d0b8d-d32a-4cec-bbce-24701a8e5756",
+      "meta2_proposal": null
+    }
+  }
+]

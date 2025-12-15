@@ -1,0 +1,12 @@
+id: meta2-sys-v0-2
+title: Reminders bot
+sys_prompt: |-
+  ...
+  
+spec_ref: latest.json
+author: imac
+created_at: 2025-09-21T14:01:46+00:00
+provenance:
+  source: meta2-engine
+tests:
+  - echo healthz -> expect 200

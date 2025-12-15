@@ -1,0 +1,15 @@
+{
+  "slug": "D_shard_ucb_selector",
+  "lane": "D",
+  "title": "UCB β/γ Selector (20 lines)",
+  "tags": [
+    "code",
+    "meta",
+    "bandit",
+    "routing"
+  ],
+  "tweet": "[D] UCB β/γ Selector (20 lines) — Pick the best plan/config pair with Upper Confidence Bound on a rubric R(s).",
+  "cta": "Persist counts/values per arm under `trace/` to learn across sessions.",
+  "source": "scripts/meta_loop.py",
+  "path": "field/D_shard_ucb_selector.md"
+}

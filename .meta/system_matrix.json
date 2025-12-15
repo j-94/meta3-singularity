@@ -1,0 +1,161 @@
+{
+  "repo_root": "/Users/jobs/Desktop/tmp-meta3-engine-test",
+  "semantic_nodes": [
+    {
+      "source": "docs/system_matrix.md",
+      "title": "System Matrix (\u03a9Q)",
+      "keys": [],
+      "tags": []
+    },
+    {
+      "source": "docs/NEXT_MOVES.md",
+      "title": "NEXT_MOVES.md \u2014 Strategic Brief (\u0393-layer)",
+      "keys": [
+        "Architect Signature"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/PROJECT_AUDIT.md",
+      "title": "Meta5 Project Audit",
+      "keys": [],
+      "tags": []
+    },
+    {
+      "source": "docs/WORK_SUMMARY.md",
+      "title": "WORK_SUMMARY \u2014 The Great Recursion",
+      "keys": [
+        "A single recursive structure collapsing the distinction between engine and artifact",
+        "Six repositories orbit in tetrahedral symmetry",
+        "Each repo bootstraps the next via fractal template"
+      ],
+      "tags": [
+        "@github"
+      ]
+    },
+    {
+      "source": "docs/VERIFY.md",
+      "title": "VERIFY Grid",
+      "keys": [
+        "Dry run"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/MCP-MATRIX.md",
+      "title": "MCP \u2192 System Matrix Translation",
+      "keys": [
+        "Nodes",
+        "MCP",
+        "NODE",
+        "STREAM",
+        "CLANK",
+        "Rules",
+        "Vector"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/meta-archive-semantics.md",
+      "title": "META-ARCHIVE-CLIENTS Semantic Digest",
+      "keys": [
+        "Stats"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/INFRA_CODER.md",
+      "title": "Coder on AWS (Minimal, PR-Driven)",
+      "keys": [
+        "Tracking",
+        "Output",
+        "SG",
+        "Instance type",
+        "Login to Coder"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/matrix.update.md",
+      "title": "matrix.update",
+      "keys": [
+        "Seed",
+        "Rules"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/EXPLAINER.md",
+      "title": "Because-Chain Template",
+      "keys": [
+        "Assumptions",
+        "Evidence",
+        "Limits"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/RESEARCH_LIBRARY.md",
+      "title": "Research Library",
+      "keys": [
+        "Compression",
+        "Provenance",
+        "Freshness",
+        "Auditability",
+        "Sources scanned by default",
+        "Minimal fields",
+        "CLI",
+        "Example",
+        "Or via Make",
+        "Option A",
+        "Option B",
+        "Option C"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/matrix-report.md",
+      "title": "Meta-Archive-Scripts :: Semantic & Matrix Report",
+      "keys": [],
+      "tags": []
+    },
+    {
+      "source": "docs/openapi_request_examples.md",
+      "title": "OpenAPI Request Examples (One Engine)",
+      "keys": [
+        "Base URL\n\nLocal",
+        "Swagger UI",
+        "Raw OpenAPI JSON",
+        "Receipt",
+        "After it completes",
+        "Receipt",
+        "SSE",
+        "In one terminal",
+        "UI dashboard",
+        "HTML index",
+        "Nudges HTML",
+        "Nudges JSON"
+      ],
+      "tags": []
+    },
+    {
+      "source": "docs/ruliad-kernel/README.md",
+      "title": "Ruliad Kernel Slice (demo goal)",
+      "keys": [
+        "Defaults",
+        "Emits artifacts",
+        "Bits for the sample run",
+        "Run ID",
+        "Deliverables",
+        "Evidence",
+        "Hit the goal",
+        "Parse deliverables"
+      ],
+      "tags": []
+    }
+  ],
+  "extracted": {
+    "time": "2025-12-14 18:02:24.038830",
+    "total": 14
+  }
+}

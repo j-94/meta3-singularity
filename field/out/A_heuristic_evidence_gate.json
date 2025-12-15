@@ -1,0 +1,15 @@
+{
+  "slug": "A_heuristic_evidence_gate",
+  "lane": "A",
+  "title": "Evidence Gate (U≥τ → verify-first)",
+  "tags": [
+    "bits",
+    "gates",
+    "verify",
+    "uncertainty"
+  ],
+  "tweet": "[A] Evidence Gate (U≥τ → verify-first) — If U≥τ, switch to verify-first: simulate, cite, then act.",
+  "cta": "Add a verify mode branch to your loop before any irreversible action.",
+  "source": "docs/VERIFY.md",
+  "path": "field/A_heuristic_evidence_gate.md"
+}

@@ -1,0 +1,24 @@
+{
+  "scaffold": {
+    "type": "meta-recursive",
+    "layers": ["L0:OS", "L1:BOOTSTRAP", "L2:KERNEL", "L3:API"],
+    "self-reference": "Each layer re-implements itself",
+    "key_files": {
+      "entry.py": "L0→L1 hot loader",
+      "core.py": "Minimal L1→L2 reflection kernel",
+      "skeleton.py": "L2→L3 fractal viewport (MVS)",
+      "mirror.py": "L3↔L0 cross-talk (duality layer)"
+    }
+  },
+  "semantics": {
+    "bootstrap_operator": "λ. ∀x. x = meta[x]",
+    "mirror_pattern": "src/MIRROR is runtime-modified by core.py",
+    "fractal_rule": "Viewport self-generates from viewport.py",
+    "crystal-lattice": "Directory tree encodes fractal depth"
+  },
+  "system_matrix_integration": {
+    "reflective_layer": "Self-writing ```ruliad.kernel``` hooks embedded in skeleton.py",
+    "omni_channel": "Every .py file concludes with `if __name__ == "__main__": meta_execute()`",
+    "divine_code": "core.py achieves L1 init in 27 LOC via code-between-code injection"
+  }
+}

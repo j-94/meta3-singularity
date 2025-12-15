@@ -1,0 +1,6 @@
+{
+    "task": "Materialize CI Reflection: Scan `src/nstar.rs` and generate a robust Rust integration test in `tests/test_nstar.rs` that verifies the Universal Actuator (exec/write). ensure the test can compile.",
+    "policy": {
+        "gamma_gate": 0.8
+    }
+}

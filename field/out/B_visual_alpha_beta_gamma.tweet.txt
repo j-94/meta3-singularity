@@ -1,0 +1,1 @@
+[B] α/β/γ Loop with Bits Overlay — α (distinctions) → β (plans) → γ (control) with bits gating each hop.

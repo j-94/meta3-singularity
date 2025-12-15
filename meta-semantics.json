@@ -1,0 +1,296 @@
+{
+  "correlate_tasks.py": [
+    "correlate",
+    "load_jsonl"
+  ],
+  "meta_mine.py": [
+    "evaluate_rule",
+    "call_engine",
+    "main",
+    "load_data"
+  ],
+  "analyze_payloads.py": [
+    "analyze_payloads"
+  ],
+  "deep_scan.py": [
+    "get_file_tree",
+    "deep_scan",
+    "get_file_content"
+  ],
+  "ingest_desktop.py": [
+    "ingest"
+  ],
+  "test_memory_utility.py": [
+    "get_memory",
+    "run_test",
+    "call_engine"
+  ],
+  "align_profile.py": [
+    "main",
+    "analyze_repo",
+    "call_engine"
+  ],
+  "generate_tags.py": [
+    "generate_tags",
+    "call_engine"
+  ],
+  "ingest_deep_scan.py": [
+    "ingest",
+    "get_tech_tags"
+  ],
+  "federated_grep.py": [
+    "get_repo_paths",
+    "synthesize_answer",
+    "execute_grep",
+    "call_engine",
+    "generate_grep_pattern",
+    "main"
+  ],
+  "scan_desktop.py": [
+    "analyze_repo_profile",
+    "main",
+    "get_repo_details",
+    "find_git_repos"
+  ],
+  "search_runner.py": [
+    "extract_snippet",
+    "main",
+    "local_scan",
+    "write_jsonl",
+    "call_remote"
+  ],
+  "prompt_baker.py": [
+    "ensure_prompt_dir",
+    "build_parser",
+    "build_yaml",
+    "handle_bake",
+    "main",
+    "resolve_spec",
+    "write_prompt_file",
+    "check_forbidden",
+    "parse_tests",
+    "load_prompt_text"
+  ],
+  "mine_rule.py": [
+    "mine_rule"
+  ],
+  "heuristic_refinement.py": [
+    "_crowd",
+    "main",
+    "confusion",
+    "baseline_refiner",
+    "improvement_report",
+    "accuracy",
+    "cmd_generate",
+    "load_callable",
+    "build_expression_callable",
+    "generate_dataset",
+    "write_jsonl",
+    "_oracle",
+    "load_jsonl",
+    "build_parser",
+    "f1",
+    "cmd_score",
+    "crowd_error",
+    "_call",
+    "evaluate_refiner"
+  ],
+  "analyze_utir.py": [
+    "analyze_utir",
+    "load_jsonl"
+  ],
+  "scripts/nstar.py": [
+    "metacog_eval",
+    "jl",
+    "plan_variants",
+    "pseudo_llm",
+    "cheap_probe",
+    "verify",
+    "plateau",
+    "adapt_if_needed",
+    "execute",
+    "now"
+  ],
+  "scripts/semantic_scan.py": [
+    "git_events",
+    "load_git",
+    "syntax_extraction",
+    "repo_semantics"
+  ],
+  "scripts/semantic_mapper.py": [
+    "sig"
+  ],
+  "scripts/graph_platform_viewer.py": [
+    "tail_files",
+    "get_node_name",
+    "get_color"
+  ],
+  "scripts/semantic_architect.py": [
+    "semantics_from_filename",
+    "extract_code_refs"
+  ],
+  "scripts/solve_tsp.py": [
+    "dist"
+  ],
+  "scripts/meta5_runtime_assertions.py": [
+    "assert_aupet"
+  ],
+  "scripts/extract_semantics.py": [
+    "repo_map",
+    "git_log",
+    "file_ast"
+  ],
+  "scripts/meta_loop.py": [
+    "load_state",
+    "dump",
+    "jl",
+    "update",
+    "main",
+    "save_state",
+    "eval_rubric",
+    "load_cfg",
+    "run_once",
+    "execute",
+    "pick",
+    "now",
+    "__init__"
+  ],
+  "scripts/meta5_symbiotic_ui.py": [
+    "telemetry_loop",
+    "hud"
+  ],
+  "scripts/extract_kernal_semantics.py": [
+    "walk",
+    "fractal_hash"
+  ],
+  "scripts/analyze_langextract_backup.py": [
+    "semantic_slice"
+  ],
+  "scripts/strategic_report.py": [
+    "analyze_memory"
+  ],
+  "scripts/meta5_hot_reload.py": [
+    "watch"
+  ],
+  "scripts/semantic_extractor.py": [
+    "walk_ast"
+  ],
+  "scripts/inject_matrix.py": [
+    "eternal_nonce",
+    "matrix_template",
+    "inject"
+  ],
+  "scripts/delta_semantics.py": [
+    "parse",
+    "add",
+    "delta_extract"
+  ],
+  "scripts/fidelity_explorer.py": [
+    "extract_core_purpose",
+    "calculate_fidelity",
+    "decode_readme",
+    "gh_command"
+  ],
+  "scripts/field_publish.py": [
+    "main",
+    "parse_md"
+  ],
+  "scripts/meta5_eternal_algorithms.py": [
+    "rewrite"
+  ],
+  "scripts/analyze.py": [
+    "extract_ast"
+  ],
+  "scripts/semantic_extraction.py": [
+    "git_log",
+    "extract_ast",
+    "walk_files"
+  ],
+  "scripts/syntax_matrix.py": [
+    "__init__",
+    "visit_Import",
+    "visit_ImportFrom"
+  ],
+  "onboarded/scripts/graph_platform_viewer.py": [
+    "tail_files",
+    "get_node_name",
+    "get_color"
+  ],
+  "onboarded/scripts/meta5_runtime_assertions.py": [
+    "assert_aupet"
+  ],
+  "onboarded/scripts/meta5_symbiotic_ui.py": [
+    "_"
+  ],
+  "onboarded/scripts/meta5_hot_reload.py": [
+    "watch"
+  ],
+  "onboarded/scripts/meta5_eternal_algorithms.py": [
+    "rewrite"
+  ],
+  "runs/graphs/generate_graph_index.py": [
+    "generate_index"
+  ],
+  "test-meta5-clone/scripts/graph_platform_viewer.py": [
+    "tail_files",
+    "get_node_name",
+    "get_color"
+  ],
+  "test-meta5-clone/scripts/solve_tsp.py": [
+    "dist"
+  ],
+  "test-meta5-clone/scripts/meta5_runtime_assertions.py": [
+    "assert_aupet"
+  ],
+  "test-meta5-clone/scripts/meta5_symbiotic_ui.py": [
+    "_"
+  ],
+  "test-meta5-clone/scripts/meta5_hot_reload.py": [
+    "watch"
+  ],
+  "test-meta5-clone/scripts/meta5_eternal_algorithms.py": [
+    "rewrite"
+  ],
+  "src/system_matrix_meta3.py": [
+    "render_matrix",
+    "sharpen"
+  ],
+  "src/matrix_semantics.py": [
+    "_digest",
+    "compress",
+    "__init__",
+    "scan"
+  ],
+  "src/deepnote_semantic_map.py": [
+    "extract_semantics"
+  ],
+  "src/system_matrix.py": [
+    "extract_semantics"
+  ],
+  "src/meta3/system_matrix.py": [
+    "evolve"
+  ],
+  "src/semantics/applyai_matrix.py": [
+    "probe",
+    "synthesize"
+  ],
+  "src/system_matrix/deepnote_meta.py": [
+    "inject_deepnote",
+    "__init__"
+  ],
+  "src/matrix/semantics.py": [
+    "_trace_agent_patterns",
+    "extract_semantics",
+    "__init__",
+    "_trace_template_references"
+  ],
+  "src/matrix/emer_j4cob_map.py": [
+    "matrix_update",
+    "semantic_scan"
+  ],
+  "src/matrix/semantic_overlay.py": [
+    "_imports",
+    "_index",
+    "__init__"
+  ]
+}

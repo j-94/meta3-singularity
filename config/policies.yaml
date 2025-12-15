@@ -1,0 +1,26 @@
+# Runtime policies (hot-swappable without recompiling).
+#
+# Override via:
+# - input: {"build_cmd": "..."}  (highest precedence)
+# - env: META3_BUILD_DEFAULT_CMD="..."
+# - env: ONE_ENGINE_POLICIES_FILE="/path/to/policies.yaml"
+
+meta3_build:
+  # Runs inside repo_path (engine does: cd <repo_path> && <default_cmd>)
+  # Keep local-only: no sudo, no global installs.
+  default_cmd: >-
+    echo "[meta3.build] start";
+    if [ ! -f package-lock.json ]; then
+      echo "[meta3.build] missing package-lock.json in $(pwd) (wrong repo_path?)" >&2;
+      exit 2;
+    fi;
+    if [ ! -d node_modules ] || [ ! -d node_modules/typescript ] || [ ! -d node_modules/turbo ]; then
+      echo "[meta3.build] npm ci";
+      npm ci --no-audit --no-fund;
+    fi;
+    npx turbo run build --filter '!web' --filter '!@meta3/cli' --no-cache;
+    status=$?; 
+    echo "[meta3.build] done";
+    exit $status
+
+  forbid_global_installs: true

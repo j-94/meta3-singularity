@@ -1,0 +1,5 @@
+version: '3'
+services:
+  meta6_kernel:
+    image: meta6:latest
+    ports: ["8080:8080"]

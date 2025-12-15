@@ -1,0 +1,14 @@
+{
+  "slug": "C_prompt_triad_compressor",
+  "lane": "C",
+  "title": "Intent Triad Compressor (goal/constraints/evidence)",
+  "tags": [
+    "prompt",
+    "triad",
+    "alignment"
+  ],
+  "tweet": "[C] Intent Triad Compressor (goal/constraints/evidence) — Compress ambiguity into a 3-field intent; ask one concrete question.",
+  "cta": "Trigger this when A=0 or I=1; attach result to the next turn.",
+  "source": "PROMPT_TEMPLATES/triad.md",
+  "path": "field/C_prompt_triad_compressor.md"
+}

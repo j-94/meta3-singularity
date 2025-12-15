@@ -1,0 +1,15 @@
+{
+  "slug": "B_visual_alpha_beta_gamma",
+  "lane": "B",
+  "title": "α/β/γ Loop with Bits Overlay",
+  "tags": [
+    "diagram",
+    "kernel",
+    "bits",
+    "control"
+  ],
+  "tweet": "[B] α/β/γ Loop with Bits Overlay — α (distinctions) → β (plans) → γ (control) with bits gating each hop.",
+  "cta": "Drop this diagram into your repo’s ARCHITECTURE.md to align collaborators.",
+  "source": "ARCHITECTURE_CONTEXT.md",
+  "path": "field/B_visual_alpha_beta_gamma.md"
+}

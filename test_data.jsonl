@@ -1,0 +1,5 @@
+{"id": "ex-0000", "split": "train", "features": {"color": "blue", "size": "M", "weight": 7.17}, "crowd_label": false, "oracle_label": false}
+{"id": "ex-0001", "split": "train", "features": {"color": "red", "size": "L", "weight": 3.08}, "crowd_label": true, "oracle_label": false}
+{"id": "ex-0002", "split": "train", "features": {"color": "red", "size": "L", "weight": 7.61}, "crowd_label": true, "oracle_label": true}
+{"id": "ex-0003", "split": "val", "features": {"color": "green", "size": "S", "weight": 7.7}, "crowd_label": true, "oracle_label": false}
+{"id": "ex-0004", "split": "test", "features": {"color": "red", "size": "L", "weight": 6.48}, "crowd_label": false, "oracle_label": true}

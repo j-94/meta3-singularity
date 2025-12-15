@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    { "id": "/data/raw",          "type": "blob",      "entropy": 7.1, "upstream": [], "desc": "raw sensor input" },
+    { "id": "/data/processed",    "type": "state",     "entropy": 4.9, "upstream": ["/data/raw"], "desc": "ETL output" },
+    { "id": "/notebooks",         "type": "intent",    "entropy": 6.4, "upstream": ["/data/processed"], "desc": "analysis stories" },
+    { "id": "/models",            "type": "kernel",    "entropy": 2.3, "upstream": ["/notebooks"], "desc": "encoded transformations" },
+    { "id": "/docs",              "type": "visual",    "entropy": 1.7, "upstream": ["/models"], "desc": "Matrix descriptor" }
+  ],
+  "matrix": {
+    "entropy_gradient": ["docs", "models", "notebooks", "processed", "raw"],
+    "recursion_depth": 5,
+    "compression": 0.37
+  }
+}

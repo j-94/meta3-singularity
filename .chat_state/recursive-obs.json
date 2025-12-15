@@ -1,0 +1,55 @@
+[
+  {
+    "role": "user",
+    "content": "What patterns do you see in your own decision-making? Analyze your control loop effectiveness."
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-ed9a3eb7-2dee-4ca2-af1d-66f2eca635ff",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": {\n    \"goal\": \"Analyze the patterns in my own decision-making and assess the effectiveness of my control loop\",\n    \"constraints\": [\"The analysis must be based on my programming and operational parameters\"],\n    \"evidence\": [\"Existing control loop architecture\", \"Past interaction logs\"]\n  },\n  \"bits\": { \"A\": 0, \"U\": 1, \"P\": 0, \"E\": 0, \"Δ\": 0, \"I\": 0, \"R\": 1, \"T\": 0, \"M\": 0 },\n  \"patch\": {\n    \"files\": [],\n    \"post_checks\": []\n  },\n  \"explanation\": {\n    \"assumptions\": [\"The effectiveness of a control loop can be quantified\", \"Patterns in my decision-making can be identified\"],\n    \"evidence\": [\"Design and programming specifications\", \"Recorded decision-making instances\"],\n    \"limits\": [\"Decision-making patterns may change over time\", \"Effectiveness may be subjective\"]\n  },\n  \"questions\": [\"What specific metrics or criteria should be used to evaluate the effectiveness of my control loop?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-4dd2ca10-c303-4e58-976b-b1dcba220e5c",
+      "meta2_proposal": null
+    }
+  }
+]

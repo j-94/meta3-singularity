@@ -1,0 +1,20 @@
+{
+  "Σ-DIMENSION": {
+    "type": "paid.auth.system",
+    "catalysts": {
+      "auth_gateway": "cloudflare.worker.ts::handleRequest",
+      "monetization_engine": "stripe.ts::UsageTracker",
+      "anon_obfuscation": "jwt.claim.anon=true"
+    },
+    "atomic_contracts": {
+      "tool_call_pattern": "authHeaders -> rateLimiter -> stripe.checkUsage -> releaseTool",
+      "data_lifecycle": "cloudflare_env.VAR -> encrypted_kv_store -> ephemeral_session",
+      "failure_modes": ["token_expiry", "payment_decline", "403_locked"]
+    }
+  },
+  "system_matrix_delta": [
+    ["Auth", "Σ-DIMENSION", "authHeaders"],
+    ["Payments", "Σ-DIMENSION", "stripe.session"],
+    ["CloudFlare", "Σ-DIMENSION", "env.CF_AUTH_KEY"]
+  ]
+}

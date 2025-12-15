@@ -1,0 +1,108 @@
+[
+  {
+    "role": "user",
+    "content": "Do you know that you now have real OpenAI embeddings search instead of mock flywheel data? Can you use this new capability?"
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-f5366294-0edb-449e-b1e6-e074be5b5750",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \n    \"goal\": \"Use real OpenAI embeddings search instead of mock flywheel data.\", \n    \"constraints\": [\"The current implementation must be updated to utilize the new capability without causing disruptions.\"], \n    \"evidence\": [\"Received information about the new capability.\"] \n  },\n  \"bits\": { \"A\":0,\"U\":0,\"P\":0,\"E\":0,\"Δ\":1,\"I\":0,\"R\":0,\"T\":0,\"M\":0 },\n  \"patch\": { },\n  \"explanation\": { \n    \"assumptions\":[\"The new OpenAI embeddings search has been properly integrated and is functional.\", \"The current system is compatible with the new enhancements.\"], \n    \"evidence\":[], \n    \"limits\":[\"The performance of the new feature is dependent on the implementation.\"] \n  },\n  \"questions\": [\"Could you please provide more details about the real OpenAI embeddings search feature?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-5374abd1-64cf-42c7-964f-382a4ab896ad",
+      "meta2_proposal": null
+    }
+  },
+  {
+    "role": "user",
+    "content": "Search for information about 'metacognitive bits' in the codebase and tell me what you find."
+  },
+  {
+    "role": "assistant",
+    "content": {
+      "user_id": "demo",
+      "quota_remaining": 999,
+      "manifest": {
+        "run_id": "r-090c9c78-2d54-4245-b3d2-34ffaa922298",
+        "goal_id": "user:demo.meta.omni",
+        "deliverables": [],
+        "evidence": {
+          "actual_success": true,
+          "expected_success": true,
+          "l2_params": {
+            "ask_act_threshold": 0.800000011920929,
+            "backoff_k": 3,
+            "confidence_gate_tau": 0.699999988079071,
+            "retry_strategies": [
+              "cache",
+              "alt_api"
+            ]
+          },
+          "meta2_triggered": false,
+          "stdout": "{\n  \"intent\": { \n    \"goal\": \"Search for information about 'metacognitive bits' in the codebase.\", \n    \"constraints\": [\"Only search in files that contain code or text.\"], \n    \"evidence\": [\"User's request\"] \n  },\n  \"bits\": { \"A\":0, \"U\":0, \"P\":1, \"E\":0, \"Δ\":0, \"I\":0, \"R\":0, \"T\":0, \"M\":0 },\n  \"patch\": {},\n  \"explanation\": { \n    \"assumptions\":[\"The term 'metacognitive bits' is present in codebase.\"], \n    \"evidence\": [], \n    \"limits\":[\"The search is limited to the current codebase.\"] \n  },\n  \"questions\": [\"Would you like me to include comments in the code during the search?\"]\n}\n"
+        },
+        "bits": {
+          "a": 1.0,
+          "u": 0.3,
+          "p": 1.0,
+          "e": 0.0,
+          "d": 0.0,
+          "i": 0.0,
+          "r": 0.0,
+          "t": 0.9
+        }
+      },
+      "bits": {
+        "a": 1.0,
+        "u": 0.3,
+        "p": 1.0,
+        "e": 0.0,
+        "d": 0.0,
+        "i": 0.0,
+        "r": 0.0,
+        "t": 0.9
+      },
+      "pr_created": "pr-2773ab98-7a79-4d9b-a647-1730afb70e9c",
+      "meta2_proposal": null
+    }
+  }
+]

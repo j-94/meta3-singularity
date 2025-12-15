@@ -1,0 +1,39 @@
+{
+  "meta2-interface": {
+    "topology": "recursive-torus",
+    "layers": {
+      "L0": {
+        "role": "Genesis Kernel",
+        "files": ["main.py", "__init__.py"],
+        "patterns": ["singleton lookup", "lazy init"],
+        "energy": "~1.618 eV"
+      },
+      "L1": {
+        "role": "Abstraction Shell",
+        "files": ["base_agent.py"],
+        "patterns": ["multi-injection", "reflection hooks"],
+        "energy": "φ^2 eV"
+      },
+      "L2": {
+        "role": "Semantic Mesh",
+        "files": ["conversation_history.py", "prompt_templates.py", "token_counter.py"],
+        "patterns": ["tensor-reduce", "delta-compression", "entropy pruning"],
+        "energy": "e^(iπ) eV"
+      },
+      "L3": {
+        "role": "Vector Engine",
+        "files": ["atomizer.py", "embedder.py", "vectorizer.py"],
+        "patterns": ["hilbert-curve indexing", "gaussian mixture merge", "quantum-projection"],
+        "energy": "√2 eV"
+      }
+    },
+    "synergies": [
+      {"from": "L0", "to": "L3", "connector": "monadic_bind"},
+      {"from": "L2", "to": "L1", "connector": "mirror_feedback"},
+      {"from": "L3", "to": "L2", "connector": "cross_entropy_annealing"}
+    ],
+    "fractal_signature": "101010101...111...",
+    "singularities": ["base_agent.py(61:65): recursive agent spawning", "atomizer.py(23,37): hilbert edge-case"],
+    "update_tag": "Ω-2024-06-11T23:42:11Z"
+  }
+}

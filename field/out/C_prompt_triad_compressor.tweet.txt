@@ -1,0 +1,1 @@
+[C] Intent Triad Compressor (goal/constraints/evidence) — Compress ambiguity into a 3-field intent; ask one concrete question.

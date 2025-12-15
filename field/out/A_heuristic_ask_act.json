@@ -1,0 +1,15 @@
+{
+  "slug": "A_heuristic_ask_act",
+  "lane": "A",
+  "title": "Ask–Act Gate (A=1 ∧ P=1 ∧ Δ=0)",
+  "tags": [
+    "bits",
+    "gates",
+    "safety",
+    "ask-act"
+  ],
+  "tweet": "[A] Ask–Act Gate (A=1 ∧ P=1 ∧ Δ=0) — Only act when aligned and approved with no drift: A=1 ∧ P=1 ∧ Δ=0.",
+  "cta": "Add this gate to any agent loop before executing tools or patches.",
+  "source": "src/engine/kernel.rs",
+  "path": "field/A_heuristic_ask_act.md"
+}

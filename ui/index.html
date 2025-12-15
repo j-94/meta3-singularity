@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meta Graph Explorer</title>
+  <style>
+    :root {
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --input-border: #e2e8f0;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      --font: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: var(--font);
+      background: #f8fafc;
+      /* Clean background while graph loads */
+    }
+
+    /* THE GRAPH (HERO) */
+    #viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 0;
+    }
+
+    /* DYNAMIC INTERFACE LAYER */
+    #ui-layer {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+      pointer-events: none;
+      /* Let clicks pass beside the input */
+    }
+
+    #ui-layer>* {
+      pointer-events: auto;
+    }
+
+    /* TOAST LOG (Fades out) */
+    #log-area {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toast {
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+      animation: slideUp 0.3s ease-out;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      max-width: 90%;
+      text-align: center;
+    }
+
+    /* INPUT BAR ("The Pill") */
+    .search-bar {
+      width: 100%;
+      background: var(--input-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      padding: 8px 8px 8px 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--input-border);
+    }
+
+    .search-bar:focus-within {
+      transform: scale(1.02);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      padding: 10px 0;
+      outline: none;
+      color: #1e293b;
+      font-family: var(--font);
+    }
+
+    button {
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    /* LOADING SPINNER */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: none;
+    }
+
+    button.loading .icon {
+      display: none;
+    }
+
+    button.loading .spinner {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* INSPECTOR PANEL */
+    #inspector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      bottom: 90px;
+      width: 380px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      pointer-events: auto;
+      /* Ensure clickable */
+      visibility: hidden;
+    }
+
+    #inspector.active {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .inspector-title {
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #1e293b;
+    }
+
+    .close-btn {
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.05);
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .receipt-data {
+      flex: 1;
+      overflow-y: auto;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .kv-row {
+      margin-bottom: 12px;
+    }
+
+    .kv-key {
+      color: #94a3b8;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .kv-val {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-weight: 500;
+    }
+
+    .kv-val.code {
+      background: rgba(0, 0, 0, 0.03);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <iframe id="viewport" src="about:blank"></iframe>
+
+  <!-- Inspector is technically part of the UI layer visually, but separate DOM structure -->
+  <div id="inspector">
+    <div class="inspector-header">
+      <div class="inspector-title">Observation Receipt</div>
+      <div class="close-btn" onclick="hideInspector()">✕</div>
+    </div>
+    <div class="receipt-data" id="inspector-content"></div>
+  </div>
+
+  <div id="ui-layer">
+    <div id="chat-history"></div>
+
+    <div class="search-bar">
+      <input id="prompt" type="text" placeholder="Explore the graph..." autocomplete="off" autofocus />
+      <button id="sendBtn" onclick="submit()">
+        <svg class="icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+        <div class="spinner"></div>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const prompt = document.getElementById('prompt');
+    const viewport = document.getElementById('viewport');
+    const chatHistory = document.getElementById('chat-history');
+    const sendBtn = document.getElementById('sendBtn');
+    const inspector = document.getElementById('inspector');
+
+    // Simple State
+    let isProcessing = false;
+
+    function addMessage(role, text, isError = false) {
+      const el = document.createElement('div');
+      el.className = `msg msg-${role} ${isError ? 'error' : ''}`;
+
+      const content = document.createElement('div');
+      content.className = 'msg-content';
+      content.textContent = text;
+
+      el.appendChild(content);
+      chatHistory.appendChild(el);
+
+      // Scroll to bottom
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+
+      // Optional: Prune history if too long
+      if (chatHistory.children.length > 50) {
+        chatHistory.removeChild(chatHistory.firstChild);
+      }
+    }
+
+    function showInspector(data) {
+      const content = document.getElementById('inspector-content');
+      let html = '';
+
+      // Filter formatting fields
+      for (const [k, v] of Object.entries(data)) {
+        if (['x', 'y', 'vx', 'vy', 'index', 'color', '__indexColor', 'val', 'group'].includes(k)) continue;
+
+        let val = v;
+        let isCode = false;
+
+        if (typeof v === 'object') {
+          val = JSON.stringify(v, null, 2);
+          isCode = true;
+        } else if (typeof v === 'string' && v.length > 50) {
+          // Formatting for long text/code
+          isCode = true;
+        }
+
+        html += `<div class="kv-row">
+                        <span class="kv-key">${k}</span>
+                        <div class="kv-val ${isCode ? 'code' : ''}">${val}</div>
+                     </div>`;
+      }
+      content.innerHTML = html;
+      inspector.classList.add('active');
+    }
+
+    function hideInspector() {
+      inspector.classList.remove('active');
+    }
+
+    // Listen for messages from the Frame
+    window.addEventListener('message', (e) => {
+      if (e.data.type === 'node_selected') {
+        showInspector(e.data.payload);
+      }
+    });
+
+    async function submit() {
+      const txt = prompt.value.trim();
+      if (!txt || isProcessing) return;
+
+      // UI State
+      isProcessing = true;
+      sendBtn.classList.add('loading');
+      addMessage('user', txt);
+      prompt.value = '';
+
+      try {
+        const res = await fetch("/run", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            goal_id: "meta.omni",
+            inputs: { message: txt },
+            policy: {
+              gamma_gate: 0.5,
+              time_ms: 30000,
+              max_risk: 0.5,
+              tiny_diff_loc: 120
+            },
+            run_id: "r-" + Math.random().toString(36).substring(7)
+          })
+        });
+
+        const txtRes = await res.text();
+        let json;
+        try {
+          json = JSON.parse(txtRes);
+        } catch (err) {
+          throw new Error(txtRes.substring(0, 100)); // Show snippet
+        }
+
+        // Extract
+        const reply = json.manifest?.evidence?.reply || json.reply || "Done";
+        const url = json.manifest?.evidence?.impact_url || json.impact_url || json.adapt?.impact_url;
+
+        // Show reply in chat
+        addMessage('sys', reply);
+
+        if (url) {
+          addMessage('sys', "Updating Graph Matrix...");
+
+          // Smooth transition
+          viewport.style.opacity = '0';
+          setTimeout(() => {
+            viewport.src = url;
+            // When loaded...
+            viewport.onload = () => {
+              viewport.style.opacity = '1';
+            };
+          }, 200);
+        }
+
+      } catch (e) {
+        addMessage('sys', "Error: " + e.message, true);
+      } finally {
+        isProcessing = false;
+        sendBtn.classList.remove('loading');
+        prompt.focus();
+      }
+    }
+
+    prompt.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submit();
+    });
+
+    // Init with clean slate or default graph?
+    // Let's load the System Matrix quietly in background
+    window.onload = () => {
+      prompt.value = "Show me the system matrix";
+      submit();
+    };
+
+  </script>
+</body>
+
+</html>

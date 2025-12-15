@@ -1,0 +1,15 @@
+{"depth":1,"dst":1,"rule":"01","src":0}
+{"depth":2,"dst":2,"rule":"10","src":1}
+{"depth":3,"dst":3,"rule":"01","src":2}
+{"depth":4,"dst":4,"rule":"01","src":3}
+{"depth":4,"dst":5,"rule":"10","src":3}
+{"depth":5,"dst":6,"rule":"01","src":5}
+{"depth":5,"dst":6,"rule":"10","src":4}
+{"depth":6,"dst":7,"rule":"01","src":6}
+{"depth":6,"dst":8,"rule":"10","src":6}
+{"depth":7,"dst":9,"rule":"01","src":7}
+{"depth":7,"dst":10,"rule":"10","src":7}
+{"depth":7,"dst":10,"rule":"01","src":8}
+{"depth":8,"dst":11,"rule":"01","src":10}
+{"depth":8,"dst":12,"rule":"10","src":10}
+{"depth":8,"dst":11,"rule":"10","src":9}

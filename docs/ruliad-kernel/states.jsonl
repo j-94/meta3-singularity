@@ -1,0 +1,13 @@
+{"depth":0,"id":0,"string":"01"}
+{"depth":1,"id":1,"string":"10"}
+{"depth":2,"id":2,"string":"011"}
+{"depth":3,"id":3,"string":"101"}
+{"depth":4,"id":4,"string":"110"}
+{"depth":4,"id":5,"string":"0111"}
+{"depth":5,"id":6,"string":"1011"}
+{"depth":6,"id":7,"string":"1101"}
+{"depth":6,"id":8,"string":"01111"}
+{"depth":7,"id":9,"string":"1110"}
+{"depth":7,"id":10,"string":"10111"}
+{"depth":8,"id":11,"string":"11011"}
+{"depth":8,"id":12,"string":"011111"}

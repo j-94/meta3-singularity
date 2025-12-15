@@ -1,0 +1,6 @@
+digraph Meta2 {
+  rankdir=BT;
+  subgraph cluster_L1 { label="L1"; color=blue; }
+  subgraph cluster_L2 { label="L2"; color=green; }
+  subgraph cluster_L3 { label="L3"; color=red; }
+}
